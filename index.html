@@ -168,6 +168,11 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 }
 </style>
+<style data-8b-part="8b-style">
+@property --i { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --n { syntax: '<number>'; inherits: true; initial-value: 0; }
+@layer base { [data-8b-items] > * { --i: calc(sibling-index() - 1); --n: sibling-count(); } }
+</style>
 <style data-8b-part="system">
 @layer atoms {
 .m-text {
@@ -405,8 +410,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
   color: var(--color-2);
   transition: transform .45s cubic-bezier(.3, .7, .2, 1), background-color .3s;
 }
-#nav[data-scrolled] { background: var(--color-1); }
-#nav[data-hidden] { transform: translateY(-110%); }
+:root #nav:where(#nav:has(> .nav-mark-1):has(> .nav-mark-1.is-in)) { background: var(--color-1); }
+:root #nav:where(#nav[data-8b-hidden]) { transform: translateY(-110%); }
 #nav .nav__brand { display: flex; flex-direction: column; text-decoration: none; margin-right: auto; }
 #nav .nav__word { font-size: 30px; }
 #nav .nav__sub { color: var(--color-8); margin-top: 2px; font-size: 11px; }
@@ -434,6 +439,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
   #nav .menu .m-btn { align-self: flex-start; }
 }
 }
+@layer sections {
+#nav #menu[popover]:not(:popover-open) { display: none; }
+}
+@layer base { #nav :where(#menu[popover]) { position: static; inset: auto; margin: 0; border: 0; padding: 0; width: auto; height: auto; max-width: none; max-height: none; overflow: visible; color: inherit; background-color: transparent; } }
 </style>
 <style data-8b-part="section:opening">
 @layer sections {
@@ -547,19 +556,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
   #opening .op__actions { flex-direction: column; gap: 14px; padding: 0; }
   #opening .op__screen--2 { padding: 96px var(--space-1); gap: 28px; }
   #opening .op__manifesto { font-size: min(7.6vw, 4.6svh); }
-}
-@media (prefers-reduced-motion: no-preference) {
-  #opening .op__line > span { animation: op-line .8s cubic-bezier(.2, .8, .2, 1) backwards; }
-  #opening .op__line:nth-child(2) > span { animation-delay: .07s; }
-  #opening .op__line:nth-child(3) > span { animation-delay: .14s; }
-  #opening .op__disc-fill { animation: op-swell .9s cubic-bezier(.2, .8, .2, 1) backwards; }
-  #opening .op__pint img { animation: op-pint .9s cubic-bezier(.2, .8, .2, 1) backwards; }
-  #opening .op__sat {
-    animation: op-sat-in .7s .35s ease-out backwards, op-orbit 26s linear infinite;
-  }
-  #opening .op__sat:nth-child(2) { animation-delay: .45s, -8.6s; }
-  #opening .op__sat:nth-child(3) { animation-delay: .55s, -17.2s; }
-  #opening[data-loops-paused] .op__sat { animation-play-state: running, paused; }
 }
 @keyframes op-line { from { transform: translateY(45%); clip-path: inset(0 0 100% 0); } }
 @keyframes op-swell { from { transform: scale(.72); } }
@@ -846,45 +842,57 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 }
 </style>
-<style data-8b-part="motion">
+<style data-8b-part="motion" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] { --ease-power3-out: linear(0, 0.0963, 0.1855, 0.2679, 0.3439, 0.4138, 0.478, 0.5367, 0.5904, 0.6392, 0.6836, 0.7237, 0.7599, 0.7924, 0.8215, 0.8474, 0.8704, 0.8907, 0.9085, 0.924, 0.9375, 0.9491, 0.959, 0.9674, 0.9744, 0.9802, 0.985, 0.9888, 0.9919, 0.9943, 0.9961, 0.9974, 0.9984, 0.9991, 0.9995, 0.9998, 0.9999, 1, 1, 1, 1); }
-[data-8b-live] [data-8b-motion~="rise"] .line { animation-name: motion-rise-line-translate, motion-rise-line-opacity; animation-duration: 0.8s; animation-delay: calc(0s + 0.09s * var(--i)); animation-timing-function: var(--ease-power3-out), cubic-bezier(0.25, 1, 0.5, 1); animation-fill-mode: both; animation-play-state: paused; transform: none; }
-[data-8b-live] [data-8b-motion~="rise"].is-in .line { animation-play-state: running; }
-@keyframes motion-rise-line-translate { 0% { translate: 0px 70%; } 100% { translate: 0px 0px; } }
+html { --ease-power3-out: linear(0, 0.0776 2%, 0.1542 4.1%, 0.2259 6.2%, 0.2929 8.3%, 0.3555 10.4%, 0.4165 12.6%, 0.4731 14.8%, 0.5277 17.1%, 0.578 19.4%, 0.626 21.8%, 0.6699 24.2%, 0.7097 26.6%, 0.7473 29.1%, 0.7824 31.7%, 0.8137 34.3%, 0.8425 37%, 0.8669 39.6%, 0.8884 42.2%, 0.9085 45%, 0.9258 47.8%, 0.9409 50.7%, 0.9544 53.8%, 0.9658 57%, 0.9752 60.3%, 0.9883 67.1%, 0.9961 75%, 0.9994 84.3%, 1); }
+[data-8b-motion~="rise"] .line { animation-name: motion-rise-line-translate, motion-rise-line-opacity; animation-duration: 0.8s; animation-delay: calc(0s + 0.09s * var(--i)); animation-timing-function: var(--ease-power3-out); animation-fill-mode: both; animation-play-state: paused; transform: none; }
+[data-8b-motion~="rise"].is-in .line { animation-play-state: running; }
+@keyframes motion-rise-line-translate { 0% { translate: 0px calc(70% - 0.168em); } 100% { translate: 0px 0px; } }
 @keyframes motion-rise-line-opacity { 0% { opacity: 0; } 100% { opacity: 1; } }
-[data-8b-live] [data-8b-motion~="hang"] { --motion-hang-angle: -13deg; transform-origin: 50% 0%; animation: motion-hang 1.5s linear(0, 0.099, 0.2172, 0.3471, 0.4817, 0.615, 0.742, 0.8589, 0.9626, 1.0513, 1.1239, 1.1802, 1.2204, 1.2457, 1.2575, 1.2573, 1.2472, 1.2291, 1.205, 1.1767, 1.1461, 1.1146, 1.0837, 1.0545, 1.0278, 1.0043, 0.9843, 0.9682, 0.9558, 0.9471, 0.9419, 0.9397, 0.9403, 0.943, 0.9476, 0.9534, 0.9602, 0.9674, 0.9747, 0.9819, 0.9886, 0.9947, 1, 1.0045, 1.0081, 1.0108, 1.0126, 1.0137, 1.0141, 1.0138, 1.0131, 1.012, 1.0106, 1.009, 1.0073, 1.0056, 1.0039, 1.0024, 1.001, 0.9998, 0.9988, 0.998, 0.9974, 0.997, 0.9968, 0.9967, 0.9968, 0.997, 0.9973, 0.9976, 0.998, 0.9984, 0.9988, 0.9992, 0.9995, 0.9998, 1.0001, 1.0003, 1.0005, 1.0006, 1) calc(0.12s * var(--i, 0)) both paused; }
-[data-8b-live] [data-8b-motion~="hang"]:nth-child(even) { --motion-hang-angle: 13deg; }
-@media (max-width: 759.98px) {
-  [data-8b-live] [data-8b-motion~="hang"] { --motion-hang-angle: -6deg; }
-  [data-8b-live] [data-8b-motion~="hang"]:nth-child(even) { --motion-hang-angle: 6deg; }
-}
-[data-8b-live] [data-8b-motion~="hang"].is-in { animation-play-state: running; }
-@keyframes motion-hang { 0% { rotate: var(--motion-hang-angle); translate: 0 -26px; } 100% { rotate: 0deg; translate: 0 0; } }
-[data-8b-live] [data-8b-motion~="pour"] { animation: motion-pour 0.5s cubic-bezier(0.45, 0, 0.55, 1) both paused; }
-[data-8b-live] [data-8b-motion~="pour"].is-in { animation-play-state: running; }
+html { --motion-ease-elastic-out: linear(0, 0.0368 0.5%, 0.0859 1.1%, 0.1397 1.7%, 0.1973 2.3%, 0.2579 2.9%, 0.3205 3.5%, 0.6202 6.3%, 0.7023 7.1%, 0.7711 7.8%, 0.8365 8.5%, 0.8894 9.1%, 0.939 9.7%, 0.9854 10.3%, 1.0415 11.1%, 1.0911 11.9%, 1.134 12.7%, 1.1702 13.5%, 1.1998 14.3%, 1.223 15.1%, 1.2401 15.9%, 1.2525 16.8%, 1.2582 17.7%, 1.2575 18.7%, 1.2504 19.7%, 1.2379 20.7%, 1.221 21.7%, 1.1963 22.9%, 1.1659 24.2%, 1.0648 28.3%, 1.034 29.7%, 1.0069 31.1%, 0.9815 32.7%, 0.9633 34.2%, 0.9498 35.8%, 0.9422 37.4%, 0.9397 39.4%, 0.9445 41.7%, 0.9542 43.9%, 0.9849 49.3%, 0.998 52%, 1.0081 55%, 1.0132 58%, 1.013 62.6%, 1.0009 72.6%, 0.9972 78.1%, 1); --motion-ease-power1-inout: linear(0, 0.0019 3.1%, 0.0077 6.2%, 0.0173 9.3%, 0.0313 12.5%, 0.0487 15.6%, 0.0699 18.7%, 0.095 21.8%, 0.125 25%, 0.1602 28.3%, 0.201 31.7%, 0.2464 35.1%, 0.2964 38.5%, 0.3478 41.7%, 0.4032 44.9%, 0.4551 47.7%, 0.5713 53.7%, 0.6163 56.2%, 0.6589 58.7%, 0.7066 61.7%, 0.7508 64.7%, 0.7913 67.7%, 0.8295 70.8%, 0.8689 74.4%, 0.9041 78.1%, 0.933 81.7%, 0.9574 85.4%, 0.9758 89%, 0.9893 92.7%, 0.9973 96.3%, 1); }
+[data-8b-motion~="hang"] { --motion-hang-angle: 13deg; --motion-hang-side: -1; transform-origin: 50% 0%; animation-name: motion-hang; animation-duration: 1.5s; animation-delay: calc(0.12s * var(--i)); animation-timing-function: var(--motion-ease-elastic-out); animation-fill-mode: both; animation-play-state: paused; }
+[data-8b-motion~="hang"]:nth-child(even) { --motion-hang-side: 1; }
+[data-8b-motion~="hang"].is-in { animation-play-state: running; }
+@media (width < 760px) { [data-8b-motion~="hang"] { --motion-hang-angle: 6deg; } }
+@keyframes motion-hang { 0% { rotate: calc(var(--motion-hang-angle) * var(--motion-hang-side)); translate: 0px -26px; } 100% { rotate: 0deg; translate: 0px 0px; } }
+[data-8b-motion~="pour"] { animation-name: motion-pour; animation-timeline: view(); animation-range: cover 8vh cover 50vh; animation-timing-function: var(--motion-ease-power1-inout); animation-fill-mode: both; }
 @keyframes motion-pour { 0% { clip-path: inset(100% 0% 0% 0%); } 100% { clip-path: inset(0% 0% 0% 0%); } }
+[data-8b-motion~="mark"] { display: block; position: absolute; inset-inline-start: 0; width: 0; height: 0; pointer-events: none; }
+}
 }
 </style>
-<style data-8b-part="scene:opening">
-@layer scenes {
-@media (prefers-reduced-motion: no-preference) {
-  [data-8b-live] #opening .op__screen--2 { background: transparent; }
+<style data-8b-part="scene:opening" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer sections {
+  #opening .op__line > span { animation: op-line .8s cubic-bezier(.2, .8, .2, 1) backwards; }
+  #opening .op__line:nth-child(2) > span { animation-delay: .07s; }
+  #opening .op__line:nth-child(3) > span { animation-delay: .14s; }
+  #opening .op__disc-fill { animation: op-swell .9s cubic-bezier(.2, .8, .2, 1) backwards; }
+  #opening .op__pint img { animation: op-pint .9s cubic-bezier(.2, .8, .2, 1) backwards; }
+  #opening .op__sat {
+    animation: op-sat-in .7s .35s ease-out backwards, op-orbit 26s linear infinite;
+  }
+  #opening .op__sat:nth-child(2) { animation-delay: .45s, -8.6s; }
+  #opening .op__sat:nth-child(3) { animation-delay: .55s, -17.2s; }
+  #opening:has(.op__mark-1.is-in) .op__sat { animation-play-state: running, paused; }
 }
+@layer scenes {
+  #opening .op__screen--2 { background: transparent; }
 }
 @layer scenes {
-[data-8b-live] { --ease-cb0991: linear(0, 0.1207, 0.2329, 0.3369, 0.433, 0.5215, 0.6026, 0.6767, 0.744, 0.8048, 0.8594, 0.908, 0.951, 0.9886, 1.0211, 1.0488, 1.072, 1.0909, 1.1059, 1.1171, 1.125, 1.1297, 1.1316, 1.131, 1.128, 1.123, 1.1164, 1.1083, 1.099, 1.0889, 1.0781, 1.0671, 1.056, 1.0452, 1.0349, 1.0254, 1.017, 1.01, 1.0046, 1.0012, 1); }
-[data-8b-live] #opening { view-timeline: --opening-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #opening .op__disc, [data-8b-live] #opening .op__orbit, [data-8b-live] #opening .op__pint, [data-8b-live] #opening .op__base, [data-8b-live] #opening-title, [data-8b-live] #opening .op__manifesto > span:nth-of-type(-n+2) { animation-timeline: --opening-t1; animation-fill-mode: both; }
-[data-8b-live] #opening .op__disc { animation-name: opening-div-op-disc-scale; animation-range: cover 100vh cover calc(100% - 100vh); animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); transform: none; }
-[data-8b-live] #opening .op__orbit { animation-name: opening-div-op-orbit-scale, opening-div-op-orbit-rotate; animation-range: cover 100vh cover 50%; animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333); transform: none; }
-[data-8b-live] #opening .op__pint { animation-range: cover 100vh cover calc(70% - 40vh); animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333); transform: none; }
-[data-8b-live] #opening .op__base, [data-8b-live] #opening-title { animation-name: opening-div-op-base-color; animation-timing-function: linear; }
-[data-8b-live] #opening .op__base { animation-range: cover calc(2% + 96vh) cover calc(12% + 76vh); }
-[data-8b-live] #opening-title { animation-range: cover calc(5% + 90vh) cover calc(21% + 58vh); }
-[data-8b-live] #opening .op__manifesto > span:nth-of-type(1) { animation-name: opening-span-op-chip-scale, opening-span-op-chip-rotate; animation-range: cover calc(42% + 16vh) cover calc(60% - 20vh); animation-timing-function: var(--ease-cb0991); transform: none; }
-[data-8b-live] #opening .op__manifesto > span:nth-of-type(2) { animation-name: opening-span-op-chip-scale, opening-span-op-chip-rotate-2; animation-range: cover calc(52% - 4vh) cover calc(70% - 40vh); animation-timing-function: var(--ease-cb0991); transform: none; }
-@keyframes opening-div-op-disc-scale { 0% { scale: 1; } 100% { scale: var(--opening-cover, 5.3796); } }
+html { --ease-616f6c: linear(0, 0.1066 2.2%, 0.2067 4.4%, 0.3004 6.6%, 0.3878 8.8%, 0.4693 11%, 0.5482 13.3%, 0.621 15.6%, 0.6879 17.9%, 0.7491 20.2%, 0.8071 22.6%, 0.8594 25%, 0.908 27.5%, 0.951 30%, 0.9886 32.5%, 1.0223 35.1%, 1.0508 37.7%, 1.072 40%, 1.0896 42.3%, 1.1043 44.7%, 1.116 47.2%, 1.1242 49.7%, 1.1295 52.3%, 1.1316 54.9%, 1.1308 57.7%, 1.1233 62.4%, 1.1076 67.7%, 1.088 72.7%, 1.0377 84.3%, 1.017 90%, 1.0043 95.2%, 1.0011 97.6%, 1); }
+#opening { view-timeline: --opening-t1 block; view-timeline-inset: 0; }
+#opening .op__disc, #opening .op__orbit, #opening .op__pint, #opening .op__base, #opening-title, #opening .op__manifesto > span:nth-of-type(-n+2) { animation-timeline: --opening-t1; animation-fill-mode: both; }
+#opening .op__disc { animation-name: opening-div-op-disc-scale; animation-range: cover 100vh cover calc(100% - 100vh); animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); transform: none; }
+#opening .op__orbit { animation-name: opening-div-op-orbit-scale, opening-div-op-orbit-rotate; animation-range: cover 100vh cover 50%; animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333); transform: none; }
+#opening .op__pint { animation-range: cover 100vh cover calc(70% - 40vh); animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333); transform: none; }
+#opening .op__base, #opening-title { animation-name: opening-div-op-base-color; animation-timing-function: linear; }
+#opening .op__base { animation-range: cover calc(2% + 96vh) cover calc(12% + 76vh); }
+#opening-title { animation-range: cover calc(5% + 90vh) cover calc(21% + 58vh); }
+#opening .op__manifesto > span:nth-of-type(1) { animation-name: opening-span-op-chip-scale, opening-span-op-chip-rotate; animation-range: cover calc(42% + 16vh) cover calc(60% - 20vh); animation-timing-function: var(--ease-616f6c); transform: none; }
+#opening .op__manifesto > span:nth-of-type(2) { animation-name: opening-span-op-chip-scale, opening-span-op-chip-rotate-2; animation-range: cover calc(52% - 4vh) cover calc(70% - 40vh); animation-timing-function: var(--ease-616f6c); transform: none; }
+@keyframes opening-div-op-disc-scale { 0% { scale: 1; } 100% { scale: calc((hypot(50vw, max(var(--op-cy), 1 - var(--op-cy)) * 100svh) + 8px) / (var(--op-d) / 2)); } }
 @keyframes opening-div-op-orbit-scale { 0% { scale: 1; } 100% { scale: 1.7; } }
 @keyframes opening-div-op-orbit-rotate { 0% { rotate: 0deg; } 100% { rotate: -30deg; } }
 @keyframes opening-figure-op-pint-translate-d { 0% { translate: 0px 0px; } 100% { translate: 0px -88.564%; } }
@@ -896,23 +904,25 @@ button, input, select, textarea { font: inherit; color: inherit; }
 @keyframes opening-span-op-chip-rotate { 0% { rotate: -20deg; } 100% { rotate: 0deg; } }
 @keyframes opening-span-op-chip-rotate-2 { 0% { rotate: 20deg; } 100% { rotate: 0deg; } }
 @media (min-width: 761px) {
-  [data-8b-live] #opening .op__pint { animation-name: opening-figure-op-pint-translate-d, opening-figure-op-pint-rotate, opening-figure-op-pint-scale; }
+  #opening .op__pint { animation-name: opening-figure-op-pint-translate-d, opening-figure-op-pint-rotate, opening-figure-op-pint-scale; }
 }
 @media (max-width: 760px) {
-  [data-8b-live] #opening .op__pint { animation-name: opening-figure-op-pint-translate-m, opening-figure-op-pint-rotate, opening-figure-op-pint-scale; }
+  #opening .op__pint { animation-name: opening-figure-op-pint-translate-m, opening-figure-op-pint-rotate, opening-figure-op-pint-scale; }
+}
 }
 }
 </style>
-<style data-8b-part="scene:tags-swing">
+<style data-8b-part="scene:tags-swing" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] { --ease-a21692: linear(0, 0.1302, 0.2509, 0.3626, 0.4654, 0.5598, 0.646, 0.7243, 0.7952, 0.8589, 0.9156, 0.9658, 1.0098, 1.0478, 1.0803, 1.1074, 1.1296, 1.1471, 1.1603, 1.1695, 1.175, 1.1771, 1.1762, 1.1725, 1.1664, 1.1582, 1.1482, 1.1368, 1.1242, 1.1108, 1.0969, 1.0828, 1.0688, 1.0553, 1.0425, 1.0309, 1.0206, 1.0121, 1.0056, 1.0014, 1); }
-[data-8b-live] #no-shortcuts { view-timeline: --no-shortcuts-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #no-shortcuts .ns__list { view-timeline: --no-shortcuts-t2 block; view-timeline-inset: 0; }
-[data-8b-live] #no-shortcuts .ns__float--1, [data-8b-live] #no-shortcuts .ns__float--2, [data-8b-live] #no-shortcuts .ns__float--3, [data-8b-live] #no-shortcuts .ns__float--4 { animation-timeline: --no-shortcuts-t1; animation-range: cover 0% cover 85vh; animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); }
-[data-8b-live] #no-shortcuts .ns__float--1 { animation-name: no-shortcuts-figure-ns-float-translate; animation-fill-mode: both; transform: none; }
-[data-8b-live] #no-shortcuts .ns__float--2, [data-8b-live] #no-shortcuts .ns__float--3 { animation-name: no-shortcuts-figure-ns-float-translate-2; animation-fill-mode: both; transform: none; }
-[data-8b-live] #no-shortcuts .ns__float--4 { animation-name: no-shortcuts-figure-ns-float-translate; animation-fill-mode: both; transform: none; }
-[data-8b-live] #no-shortcuts .ns__list > li { animation-timeline: --no-shortcuts-t2; animation-range: cover calc(12vh - 13.3805vh * var(--i) + 18.5841% * var(--i)) cover calc(44.2478% + 18.5841% * var(--i) - 19.8584vh - 13.3805vh * var(--i)); animation-timing-function: var(--ease-a21692); animation-fill-mode: both; transform: none; }
+html { --ease-b56d90: linear(0, 0.11 2.1%, 0.218 4.3%, 0.319 6.5%, 0.413 8.7%, 0.5003 10.9%, 0.5812 13.1%, 0.659 15.4%, 0.7303 17.7%, 0.7952 20%, 0.8564 22.4%, 0.9113 24.8%, 0.9601 27.2%, 1.0048 29.7%, 1.0436 32.2%, 1.0767 34.7%, 1.1054 37.3%, 1.1255 39.5%, 1.1427 41.8%, 1.1561 44.1%, 1.1663 46.5%, 1.1732 49%, 1.1767 51.5%, 1.1768 54.1%, 1.1738 56.8%, 1.162 61.4%, 1.1415 66.5%, 1.1168 71.4%, 1.0521 83.1%, 1.0241 89.1%, 1.0136 92%, 1.006 94.8%, 1.0014 97.5%, 1); }
+#no-shortcuts { view-timeline: --no-shortcuts-t1 block; view-timeline-inset: 0; }
+#no-shortcuts .ns__list { view-timeline: --no-shortcuts-t2 block; view-timeline-inset: 0; }
+#no-shortcuts .ns__float--1, #no-shortcuts .ns__float--2, #no-shortcuts .ns__float--3, #no-shortcuts .ns__float--4 { animation-timeline: --no-shortcuts-t1; animation-range: cover 0% cover 85vh; animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); }
+#no-shortcuts .ns__float--1 { animation-name: no-shortcuts-figure-ns-float-translate; animation-fill-mode: both; transform: none; }
+#no-shortcuts .ns__float--2, #no-shortcuts .ns__float--3 { animation-name: no-shortcuts-figure-ns-float-translate-2; animation-fill-mode: both; transform: none; }
+#no-shortcuts .ns__float--4 { animation-name: no-shortcuts-figure-ns-float-translate; animation-fill-mode: both; transform: none; }
+#no-shortcuts .ns__list > li { animation-timeline: --no-shortcuts-t2; animation-range: cover calc(12vh - 13.3805vh * var(--i) + 18.5841% * var(--i)) cover calc(44.2478% + 18.5841% * var(--i) - 19.8584vh - 13.3805vh * var(--i)); animation-timing-function: var(--ease-b56d90); animation-fill-mode: both; transform: none; }
 @keyframes no-shortcuts-figure-ns-float-translate { 0% { translate: 0px 160px; } 100% { translate: 0px 0px; } }
 @keyframes no-shortcuts-figure-ns-float-translate-2 { 0% { translate: 0px 380px; } 100% { translate: 0px 0px; } }
 @keyframes no-shortcuts-li-ns-card-rotate-d { 0% { rotate: var(--no-shortcuts-li-ns-card-rotate-from, -22deg); } 100% { rotate: var(--no-shortcuts-li-ns-card-rotate-to, -2deg); } }
@@ -926,27 +936,29 @@ button, input, select, textarea { font: inherit; color: inherit; }
 @keyframes no-shortcuts-li-ns-card-translate-4-d { 0% { translate: 80px -178px; } 100% { translate: 80px 0px; } }
 @keyframes no-shortcuts-li-ns-card-translate-4-m { 0% { translate: 10px -178px; } 100% { translate: 10px 0px; } }
 @media (min-width: 761px) {
-  [data-8b-live] #no-shortcuts .ns__list > li:nth-of-type(1) { animation-name: no-shortcuts-li-ns-card-rotate-d, no-shortcuts-li-ns-card-translate-d; }
-  [data-8b-live] #no-shortcuts .ns__list > li:nth-of-type(2) { animation-name: no-shortcuts-li-ns-card-rotate-d, no-shortcuts-li-ns-card-translate-2-d; }
-  [data-8b-live] #no-shortcuts .ns__list > li:nth-of-type(3) { animation-name: no-shortcuts-li-ns-card-rotate-d, no-shortcuts-li-ns-card-translate-3-d; }
-  [data-8b-live] #no-shortcuts .ns__list > li:nth-of-type(4) { animation-name: no-shortcuts-li-ns-card-rotate-d, no-shortcuts-li-ns-card-translate-4-d; }
+  #no-shortcuts .ns__list > li:nth-of-type(1) { animation-name: no-shortcuts-li-ns-card-rotate-d, no-shortcuts-li-ns-card-translate-d; }
+  #no-shortcuts .ns__list > li:nth-of-type(2) { animation-name: no-shortcuts-li-ns-card-rotate-d, no-shortcuts-li-ns-card-translate-2-d; }
+  #no-shortcuts .ns__list > li:nth-of-type(3) { animation-name: no-shortcuts-li-ns-card-rotate-d, no-shortcuts-li-ns-card-translate-3-d; }
+  #no-shortcuts .ns__list > li:nth-of-type(4) { animation-name: no-shortcuts-li-ns-card-rotate-d, no-shortcuts-li-ns-card-translate-4-d; }
 }
 @media (max-width: 760px) {
-  [data-8b-live] #no-shortcuts .ns__list > li:nth-of-type(1) { animation-name: no-shortcuts-li-ns-card-rotate-m, no-shortcuts-li-ns-card-translate-m; }
-  [data-8b-live] #no-shortcuts .ns__list > li:nth-of-type(2) { animation-name: no-shortcuts-li-ns-card-rotate-m, no-shortcuts-li-ns-card-translate-2-m; }
-  [data-8b-live] #no-shortcuts .ns__list > li:nth-of-type(3) { animation-name: no-shortcuts-li-ns-card-rotate-m, no-shortcuts-li-ns-card-translate-3-m; }
-  [data-8b-live] #no-shortcuts .ns__list > li:nth-of-type(4) { animation-name: no-shortcuts-li-ns-card-rotate-m, no-shortcuts-li-ns-card-translate-4-m; }
+  #no-shortcuts .ns__list > li:nth-of-type(1) { animation-name: no-shortcuts-li-ns-card-rotate-m, no-shortcuts-li-ns-card-translate-m; }
+  #no-shortcuts .ns__list > li:nth-of-type(2) { animation-name: no-shortcuts-li-ns-card-rotate-m, no-shortcuts-li-ns-card-translate-2-m; }
+  #no-shortcuts .ns__list > li:nth-of-type(3) { animation-name: no-shortcuts-li-ns-card-rotate-m, no-shortcuts-li-ns-card-translate-3-m; }
+  #no-shortcuts .ns__list > li:nth-of-type(4) { animation-name: no-shortcuts-li-ns-card-rotate-m, no-shortcuts-li-ns-card-translate-4-m; }
+}
 }
 }
 </style>
-<style data-8b-part="scene:pour-steps">
+<style data-8b-part="scene:pour-steps" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-[data-8b-live] { --ease-power1-out: linear(0, 0.0494, 0.0975, 0.1444, 0.19, 0.2344, 0.2775, 0.3194, 0.36, 0.3994, 0.4375, 0.4744, 0.51, 0.5444, 0.5775, 0.6094, 0.64, 0.6694, 0.6975, 0.7244, 0.75, 0.7744, 0.7975, 0.8194, 0.84, 0.8594, 0.8775, 0.8944, 0.91, 0.9244, 0.9375, 0.9494, 0.96, 0.9694, 0.9775, 0.9844, 0.99, 0.9944, 0.9975, 0.9994, 1); --ease-power2-inout: linear(0, 0.0001, 0.0005, 0.0017, 0.004, 0.0078, 0.0135, 0.0214, 0.032, 0.0456, 0.0625, 0.0832, 0.108, 0.1373, 0.1715, 0.2109, 0.256, 0.3071, 0.3645, 0.4287, 0.5, 0.5713, 0.6355, 0.6929, 0.744, 0.7891, 0.8285, 0.8627, 0.892, 0.9168, 0.9375, 0.9544, 0.968, 0.9786, 0.9865, 0.9922, 0.996, 0.9983, 0.9995, 0.9999, 1); }
-[data-8b-live] #on-tap .m-text-3 { view-timeline: --on-tap-t1 block; view-timeline-inset: 0; animation-name: on-tap-span-m-text-3-translate; animation-timeline: --on-tap-t1; animation-range: cover 0% cover calc(100% - 40vh); animation-timing-function: linear; animation-fill-mode: both; transform: none; }
-[data-8b-live] #on-tap .tap__stairs > li > .tap__fill { animation-name: on-tap-div-tap-fill-clippath; animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); animation-fill-mode: both; }
-[data-8b-live] #on-tap .tap__stairs > li > .m-text-4, [data-8b-live] #on-tap .tap__stairs > li > .tap__style, [data-8b-live] #on-tap .tap__stairs > li > .tap__photo, [data-8b-live] #on-tap .tap__stairs > li > .m-text, [data-8b-live] #on-tap .tap__stairs > li > .tap__price { animation-name: on-tap-h3-m-text-4-opacity; animation-timing-function: var(--ease-power1-out); animation-fill-mode: both; }
+html { --ease-power1-inout: linear(0, 0.0019 3.1%, 0.0077 6.2%, 0.0173 9.3%, 0.0313 12.5%, 0.0487 15.6%, 0.0699 18.7%, 0.095 21.8%, 0.125 25%, 0.1602 28.3%, 0.201 31.7%, 0.2464 35.1%, 0.2964 38.5%, 0.3478 41.7%, 0.4032 44.9%, 0.4551 47.7%, 0.5713 53.7%, 0.6163 56.2%, 0.6589 58.7%, 0.7066 61.7%, 0.7508 64.7%, 0.7913 67.7%, 0.8295 70.8%, 0.8689 74.4%, 0.9041 78.1%, 0.933 81.7%, 0.9574 85.4%, 0.9758 89%, 0.9893 92.7%, 0.9973 96.3%, 1); --ease-power2-inout: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); --ease-power1-out: linear(0, 0.0494, 0.0975, 0.1444, 0.19, 0.2344, 0.2775, 0.3194, 0.36, 0.3994, 0.4375, 0.4744, 0.51, 0.5444, 0.5775, 0.6094, 0.64, 0.6694, 0.6975, 0.7244, 0.75, 0.7744, 0.7975, 0.8194, 0.84, 0.8594, 0.8775, 0.8944, 0.91, 0.9244, 0.9375, 0.9494, 0.96, 0.9694, 0.9775, 0.9844, 0.99, 0.9944, 0.9975, 0.9994, 1); }
+#on-tap .m-text-3 { view-timeline: --on-tap-t1 block; view-timeline-inset: 0; animation-name: on-tap-span-m-text-3-translate; animation-timeline: --on-tap-t1; animation-range: cover 0% cover calc(100% - 40vh); animation-timing-function: linear; animation-fill-mode: both; transform: none; }
+#on-tap .tap__stairs > li > .tap__fill { animation-name: on-tap-div-tap-fill-clippath; animation-timing-function: var(--ease-power1-inout); animation-fill-mode: both; }
+#on-tap .tap__stairs > li > .m-text-4, #on-tap .tap__stairs > li > .tap__style, #on-tap .tap__stairs > li > .tap__photo, #on-tap .tap__stairs > li > .m-text, #on-tap .tap__stairs > li > .tap__price { animation-name: on-tap-h3-m-text-4-opacity; animation-timing-function: var(--ease-power1-out); animation-fill-mode: both; }
 @keyframes on-tap-span-m-text-3-translate { 0% { translate: 14% 0px; } 100% { translate: 0px 0px; } }
-@keyframes on-tap-li-tap-card-translate { 0% { translate: 0px 0px; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); } 100% { translate: 0px 0px; } }
+@keyframes on-tap-li-tap-card-translate { 0% { translate: 0px 0px; animation-timing-function: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); } 100% { translate: 0px 0px; } }
 @keyframes on-tap-div-tap-fill-clippath { 0% { clip-path: inset(100% 0% 0%); } 100% { clip-path: inset(0%); } }
 @keyframes on-tap-li-tap-card-translate-2 { 0% { translate: 0px -48px; } 100% { translate: 0px 0px; } }
 @keyframes on-tap-h3-m-text-4-opacity { 0% { opacity: 0; } 100% { opacity: 1; } }
@@ -954,46 +966,47 @@ button, input, select, textarea { font: inherit; color: inherit; }
 @keyframes on-tap-li-tap-card-translate-4 { 0% { translate: 0px -144px; } 100% { translate: 0px 0px; } }
 @keyframes on-tap-li-tap-card-translate-5 { 0% { translate: 0px -192px; } 100% { translate: 0px 0px; } }
 @media (min-width: 900px) {
-  [data-8b-live] #on-tap .tap__stairs { view-timeline: --on-tap-t2 block; view-timeline-inset: 0; }
-  [data-8b-live] #on-tap .tap__stairs > li { animation-timeline: --on-tap-t2; animation-range: cover calc(18vh - 15.7377vh * var(--i) + 16.3934% * var(--i)) cover calc(32.7869% + 16.3934% * var(--i) - 13.4754vh - 15.7377vh * var(--i)); animation-fill-mode: both; transform: none; }
-  [data-8b-live] #on-tap .tap__card--1 { animation-name: on-tap-li-tap-card-translate; animation-timing-function: linear; }
-  [data-8b-live] #on-tap .tap__stairs > li > .tap__fill { animation-timeline: --on-tap-t2; animation-range: cover calc(4.918% + 16.3935% * var(--i) + 13.2787vh - 15.7377vh * var(--i)) cover calc(34.4262% + 16.3935% * var(--i) - 15.0492vh - 15.7377vh * var(--i)); }
-  [data-8b-live] #on-tap .tap__card--2 { animation-name: on-tap-li-tap-card-translate-2; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
-  [data-8b-live] #on-tap .tap__stairs > li > .m-text-4, [data-8b-live] #on-tap .tap__stairs > li > .tap__style, [data-8b-live] #on-tap .tap__stairs > li > .tap__photo, [data-8b-live] #on-tap .tap__stairs > li > .m-text, [data-8b-live] #on-tap .tap__stairs > li > .tap__price { animation-timeline: --on-tap-t2; animation-range: cover calc(18.0328% + 16.3934% * var(--i) + 0.6885vh - 15.7377vh * var(--i)) cover calc(29.5082% + 16.3934% * var(--i) - 10.3279vh - 15.7377vh * var(--i)); }
-  [data-8b-live] #on-tap .tap__card--3 { animation-name: on-tap-li-tap-card-translate-3; animation-timing-function: var(--ease-power2-inout); }
-  [data-8b-live] #on-tap .tap__card--4 { animation-name: on-tap-li-tap-card-translate-4; animation-timing-function: var(--ease-power2-inout); }
-  [data-8b-live] #on-tap .tap__card--5 { animation-name: on-tap-li-tap-card-translate-5; animation-timing-function: var(--ease-power2-inout); }
+  #on-tap .tap__stairs { view-timeline: --on-tap-t2 block; view-timeline-inset: 0; }
+  #on-tap .tap__stairs > li { animation-timeline: --on-tap-t2; animation-range: cover calc(18vh - 15.7377vh * var(--i) + 16.3934% * var(--i)) cover calc(32.7869% + 16.3934% * var(--i) - 13.4754vh - 15.7377vh * var(--i)); animation-fill-mode: both; transform: none; }
+  #on-tap .tap__card--1 { animation-name: on-tap-li-tap-card-translate; animation-timing-function: linear; }
+  #on-tap .tap__stairs > li > .tap__fill { animation-timeline: --on-tap-t2; animation-range: cover calc(4.918% + 16.3935% * var(--i) + 13.2787vh - 15.7377vh * var(--i)) cover calc(34.4262% + 16.3935% * var(--i) - 15.0492vh - 15.7377vh * var(--i)); }
+  #on-tap .tap__card--2, #on-tap .tap__card--3, #on-tap .tap__card--4, #on-tap .tap__card--5 { animation-timing-function: var(--ease-power2-inout); }
+  #on-tap .tap__card--2 { animation-name: on-tap-li-tap-card-translate-2; }
+  #on-tap .tap__stairs > li > .m-text-4, #on-tap .tap__stairs > li > .tap__style, #on-tap .tap__stairs > li > .tap__photo, #on-tap .tap__stairs > li > .m-text, #on-tap .tap__stairs > li > .tap__price { animation-timeline: --on-tap-t2; animation-range: cover calc(18.0328% + 16.3934% * var(--i) + 0.6885vh - 15.7377vh * var(--i)) cover calc(29.5082% + 16.3934% * var(--i) - 10.3279vh - 15.7377vh * var(--i)); }
+  #on-tap .tap__card--3 { animation-name: on-tap-li-tap-card-translate-3; }
+  #on-tap .tap__card--4 { animation-name: on-tap-li-tap-card-translate-4; }
+  #on-tap .tap__card--5 { animation-name: on-tap-li-tap-card-translate-5; }
 }
 @media (max-width: 899px) {
-  [data-8b-live] #on-tap .tap__stairs > li { view-timeline: --on-tap-item block; view-timeline-inset: 0; }
-  [data-8b-live] #on-tap .tap__stairs > li > .tap__fill { animation-timeline: --on-tap-item; animation-range: cover 8vh cover 50vh; }
-  [data-8b-live] #on-tap .tap__stairs > li > .m-text-4, [data-8b-live] #on-tap .tap__stairs > li > .tap__style, [data-8b-live] #on-tap .tap__stairs > li > .tap__photo, [data-8b-live] #on-tap .tap__stairs > li > .m-text, [data-8b-live] #on-tap .tap__stairs > li > .tap__price { animation-timeline: --on-tap-item; animation-range: cover 29vh cover 45.8vh; }
+  #on-tap .tap__stairs > li { view-timeline: --on-tap-item block; view-timeline-inset: 0; }
+  #on-tap .tap__stairs > li > .tap__fill { animation-timeline: --on-tap-item; animation-range: cover 8vh cover 50vh; }
+  #on-tap .tap__stairs > li > .m-text-4, #on-tap .tap__stairs > li > .tap__style, #on-tap .tap__stairs > li > .tap__photo, #on-tap .tap__stairs > li > .m-text, #on-tap .tap__stairs > li > .tap__price { animation-timeline: --on-tap-item; animation-range: cover 29vh cover 45.8vh; }
+}
 }
 }
 </style>
-<style data-8b-part="scene:wheel">
+<style data-8b-part="scene:wheel" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-@media (prefers-reduced-motion: no-preference) {
-  [data-8b-live] #brew-day { --bd-r: 1150px; --bd-step: 22deg; --bd-w: 360px; --bd-top: 36svh; height: calc(100svh + 4 * 80svh); padding: 0; }
-  [data-8b-live] #brew-day .bd__photo { width: min(180px, 22svh); height: min(180px, 22svh); }
-  [data-8b-live] #brew-day .bd__text { font-size: 16px; }
-  [data-8b-live] #brew-day .bd__stage { position: sticky; top: 0; height: 100svh; overflow: clip; padding-top: 92px; }
-  [data-8b-live] #brew-day .bd__title { width: min(780px, 88vw); margin: 0 auto; }
-  [data-8b-live] #brew-day .bd__rim { display: block; position: absolute; left: calc(50% - var(--bd-r)); top: var(--bd-top); width: calc(var(--bd-r) * 2); aspect-ratio: 1; border: 2px dashed color-mix(in srgb, var(--color-2) 40%, transparent); border-radius: 50%; }
-  [data-8b-live] #brew-day .bd__wheel { display: block; position: absolute; left: 50%; top: calc(var(--bd-top) + var(--bd-r)); width: 0; height: 0; max-width: none; margin: 0; }
-  [data-8b-live] #brew-day .bd__station { position: absolute; left: calc(var(--bd-w) / -2); top: calc(var(--bd-r) * -1 - 64px); width: var(--bd-w); transform-origin: 50% calc(var(--bd-r) + 64px); }
-  [data-8b-live] #brew-day .bd__num { background: var(--color-1); padding: 0 14px; line-height: 1; }
-}
+  #brew-day { --bd-r: 1150px; --bd-step: 22deg; --bd-w: 360px; --bd-top: 36svh; height: calc(100svh + 4 * 80svh); padding: 0; }
+  #brew-day .bd__photo { width: min(180px, 22svh); height: min(180px, 22svh); }
+  #brew-day .bd__text { font-size: 16px; }
+  #brew-day .bd__stage { position: sticky; top: 0; height: 100svh; overflow: clip; padding-top: 92px; }
+  #brew-day .bd__title { width: min(780px, 88vw); margin: 0 auto; }
+  #brew-day .bd__rim { display: block; position: absolute; left: calc(50% - var(--bd-r)); top: var(--bd-top); width: calc(var(--bd-r) * 2); aspect-ratio: 1; border: 2px dashed color-mix(in srgb, var(--color-2) 40%, transparent); border-radius: 50%; }
+  #brew-day .bd__wheel { display: block; position: absolute; left: 50%; top: calc(var(--bd-top) + var(--bd-r)); width: 0; height: 0; max-width: none; margin: 0; }
+  #brew-day .bd__station { position: absolute; left: calc(var(--bd-w) / -2); top: calc(var(--bd-r) * -1 - 64px); width: var(--bd-w); transform-origin: 50% calc(var(--bd-r) + 64px); }
+  #brew-day .bd__num { background: var(--color-1); padding: 0 14px; line-height: 1; }
 @media (prefers-reduced-motion: no-preference) and (max-width: 760px) {
-  [data-8b-live] #brew-day { --bd-r: 600px; --bd-step: 48deg; --bd-w: 300px; --bd-top: 34svh; }
-  [data-8b-live] #brew-day .bd__stage { padding-top: 84px; }
-  [data-8b-live] #brew-day .bd__photo { width: min(160px, 19svh); height: min(160px, 19svh); }
+  #brew-day { --bd-r: 600px; --bd-step: 48deg; --bd-w: 300px; --bd-top: 34svh; }
+  #brew-day .bd__stage { padding-top: 84px; }
+  #brew-day .bd__photo { width: min(160px, 19svh); height: min(160px, 19svh); }
 }
 }
 @layer scenes {
-[data-8b-live] #brew-day { --brew-day-ease: linear(0, 0, 0.00002, 0.00006, 0.00015, 0.00029, 0.0005, 0.00079, 0.00119, 0.00169, 0.00231, 0.00308, 0.004, 0.00509, 0.00635, 0.00781, 0.00948, 0.01137, 0.0135, 0.01588, 0.01852, 0.02144, 0.02465, 0.02816, 0.032, 0.03617, 0.04069, 0.04556, 0.05081, 0.05646, 0.0625, 0.06896, 0.07585, 0.08319, 0.09098, 0.09925, 0.108, 0.11725, 0.12702, 0.13731, 0.14815, 0.15954, 0.1715, 0.18404, 0.19719, 0.21094, 0.22531, 0.24033, 0.256, 0.27234, 0.28935, 0.30706, 0.32548, 0.34462, 0.3645, 0.38513, 0.40652, 0.42869, 0.45165, 0.47541, 0.5, 0.52459, 0.54835, 0.57131, 0.59348, 0.61487, 0.6355, 0.65538, 0.67452, 0.69294, 0.71065, 0.72766, 0.744, 0.75967, 0.77469, 0.78906, 0.80281, 0.81596, 0.8285, 0.84046, 0.85185, 0.86269, 0.87298, 0.88275, 0.892, 0.90075, 0.90902, 0.91681, 0.92415, 0.93104, 0.9375, 0.94354, 0.94919, 0.95444, 0.95931, 0.96383, 0.968, 0.97184, 0.97535, 0.97856, 0.98148, 0.98412, 0.9865, 0.98863, 0.99052, 0.99219, 0.99365, 0.99491, 0.996, 0.99692, 0.99769, 0.99831, 0.99881, 0.99921, 0.9995, 0.99971, 0.99985, 0.99994, 0.99998, 1, 1); }
-[data-8b-live] #brew-day { view-timeline: --brew-day-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #brew-day .bd__rim, [data-8b-live] #brew-day .bd__wheel > li { animation-timeline: --brew-day-t1; animation-range: cover calc(4.918% + 90.1639vh) cover calc(95.082% - 90.1639vh); animation-fill-mode: both; transform: none; }
+html { --ease-power2-inout: linear(0, 0.001 6.3%, 0.0052 10.9%, 0.0135 15%, 0.0266 18.8%, 0.0456 22.5%, 0.0703 26%, 0.1006 29.3%, 0.1373 32.5%, 0.1745 35.2%, 0.216 37.8%, 0.2638 40.4%, 0.3158 42.9%, 0.3645 45%, 0.4153 47%, 0.462 48.7%, 0.5521 51.8%, 0.6132 54.1%, 0.6753 56.7%, 0.7303 59.3%, 0.7822 62.1%, 0.8285 65%, 0.8689 68%, 0.9034 71.1%, 0.9289 73.9%, 0.9507 76.9%, 0.968 80%, 0.9814 83.3%, 0.9906 86.7%, 0.9965 90.4%, 0.9993 94.5%, 1); }
+#brew-day { view-timeline: --brew-day-t1 block; view-timeline-inset: 0; }
+#brew-day .bd__rim, #brew-day .bd__wheel > li { animation-timeline: --brew-day-t1; animation-range: cover calc(4.918% + 90.1639vh) cover calc(95.082% - 90.1639vh); animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; transform: none; }
 @keyframes brew-day-div-bd-rim-rotate-d { 0% { rotate: 0deg; } 18.1818% { rotate: -22deg; } 27.2727% { rotate: -22deg; } 45.4545% { rotate: -44deg; } 54.5455% { rotate: -44deg; } 72.7273% { rotate: -66deg; } 81.8182% { rotate: -66deg; } 100% { rotate: -88deg; } }
 @keyframes brew-day-div-bd-rim-rotate-m { 0% { rotate: 0deg; } 18.1818% { rotate: -48deg; } 27.2727% { rotate: -48deg; } 45.4545% { rotate: -96deg; } 54.5455% { rotate: -96deg; } 72.7273% { rotate: -144deg; } 81.8182% { rotate: -144deg; } 100% { rotate: -192deg; } }
 @keyframes brew-day-li-bd-station-rotate-2-d { 0% { rotate: 22deg; } 18.1818% { rotate: 0deg; } 27.2727% { rotate: 0deg; } 45.4545% { rotate: -22deg; } 54.5455% { rotate: -22deg; } 72.7273% { rotate: -44deg; } 81.8182% { rotate: -44deg; } 100% { rotate: -66deg; } }
@@ -1005,65 +1018,68 @@ button, input, select, textarea { font: inherit; color: inherit; }
 @keyframes brew-day-li-bd-station-rotate-5-d { 0% { rotate: 88deg; } 18.1818% { rotate: 66deg; } 27.2727% { rotate: 66deg; } 45.4545% { rotate: 44deg; } 54.5455% { rotate: 44deg; } 72.7273% { rotate: 22deg; } 81.8182% { rotate: 22deg; } 100% { rotate: 0deg; } }
 @keyframes brew-day-li-bd-station-rotate-5-m { 0% { rotate: 192deg; } 18.1818% { rotate: 144deg; } 27.2727% { rotate: 144deg; } 45.4545% { rotate: 96deg; } 54.5455% { rotate: 96deg; } 72.7273% { rotate: 48deg; } 81.8182% { rotate: 48deg; } 100% { rotate: 0deg; } }
 @media (min-width: 761px) {
-  [data-8b-live] #brew-day .bd__rim { animation-name: brew-day-div-bd-rim-rotate-d; animation-timing-function: var(--brew-day-ease); }
-  [data-8b-live] #brew-day .bd__wheel > li { animation-timing-function: var(--brew-day-ease); }
-  [data-8b-live] #brew-day .bd__wheel > li:nth-of-type(1) { animation-name: brew-day-div-bd-rim-rotate-d; }
-  [data-8b-live] #brew-day .bd__wheel > li:nth-of-type(2) { animation-name: brew-day-li-bd-station-rotate-2-d; }
-  [data-8b-live] #brew-day .bd__wheel > li:nth-of-type(3) { animation-name: brew-day-li-bd-station-rotate-3-d; }
-  [data-8b-live] #brew-day .bd__wheel > li:nth-of-type(4) { animation-name: brew-day-li-bd-station-rotate-4-d; }
-  [data-8b-live] #brew-day .bd__wheel > li:nth-of-type(5) { animation-name: brew-day-li-bd-station-rotate-5-d; }
+  #brew-day .bd__rim, #brew-day .bd__wheel > li:nth-of-type(1) { animation-name: brew-day-div-bd-rim-rotate-d; }
+  #brew-day .bd__wheel > li:nth-of-type(2) { animation-name: brew-day-li-bd-station-rotate-2-d; }
+  #brew-day .bd__wheel > li:nth-of-type(3) { animation-name: brew-day-li-bd-station-rotate-3-d; }
+  #brew-day .bd__wheel > li:nth-of-type(4) { animation-name: brew-day-li-bd-station-rotate-4-d; }
+  #brew-day .bd__wheel > li:nth-of-type(5) { animation-name: brew-day-li-bd-station-rotate-5-d; }
 }
 @media (max-width: 760px) {
-  [data-8b-live] #brew-day .bd__rim { animation-name: brew-day-div-bd-rim-rotate-m; animation-timing-function: var(--brew-day-ease); }
-  [data-8b-live] #brew-day .bd__wheel > li { animation-timing-function: var(--brew-day-ease); }
-  [data-8b-live] #brew-day .bd__wheel > li:nth-of-type(1) { animation-name: brew-day-div-bd-rim-rotate-m; }
-  [data-8b-live] #brew-day .bd__wheel > li:nth-of-type(2) { animation-name: brew-day-li-bd-station-rotate-2-m; }
-  [data-8b-live] #brew-day .bd__wheel > li:nth-of-type(3) { animation-name: brew-day-li-bd-station-rotate-3-m; }
-  [data-8b-live] #brew-day .bd__wheel > li:nth-of-type(4) { animation-name: brew-day-li-bd-station-rotate-4-m; }
-  [data-8b-live] #brew-day .bd__wheel > li:nth-of-type(5) { animation-name: brew-day-li-bd-station-rotate-5-m; }
+  #brew-day .bd__rim, #brew-day .bd__wheel > li:nth-of-type(1) { animation-name: brew-day-div-bd-rim-rotate-m; }
+  #brew-day .bd__wheel > li:nth-of-type(2) { animation-name: brew-day-li-bd-station-rotate-2-m; }
+  #brew-day .bd__wheel > li:nth-of-type(3) { animation-name: brew-day-li-bd-station-rotate-3-m; }
+  #brew-day .bd__wheel > li:nth-of-type(4) { animation-name: brew-day-li-bd-station-rotate-4-m; }
+  #brew-day .bd__wheel > li:nth-of-type(5) { animation-name: brew-day-li-bd-station-rotate-5-m; }
+}
+}
+}
+</style>
+<style data-8b-part="scene:wave" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@property --overheard-wave { syntax: '<number>'; inherits: true; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
+@layer scenes {
+#overheard .oh__title { animation-name: overheard-wave; animation-timeline: view(); animation-range: cover 0% cover 78vh; animation-timing-function: linear; animation-fill-mode: both; }
+#overheard .oh__title .c {
+  --overheard-amp: calc(pow(max(0, 1 - var(--overheard-wave)), 1.3));
+  --overheard-phase: calc(var(--i) * 0.8 - var(--overheard-wave) * 10);
+  display: inline-block;
+  translate: 0px calc(min(4vw, 52px) * var(--overheard-amp) * sin(var(--overheard-phase)));
+  rotate: calc(min(4vw / 1px, 52) * 0.16 * var(--overheard-amp) * cos(var(--overheard-phase)) * 1deg);
+}
+#overheard .oh__row { padding: 0; overflow: clip; }
+#overheard .oh__track { display: flex; width: max-content; gap: 16px; animation: overheard-roll 70s linear infinite; }
+#overheard .oh__quote { flex: none; width: 330px; }
+#overheard .oh__row:focus-within .oh__track { animation-play-state: paused; }
+@media (hover: hover) { #overheard .oh__row:hover .oh__track { animation-play-state: paused; } }
+@keyframes overheard-wave { 0% { --overheard-wave: 0; } 100% { --overheard-wave: 1; } }
+@keyframes overheard-roll { to { translate: calc(-50% - 8px) 0px; } }
 }
 }
 </style>
-<style data-8b-part="scene:wave">
+<style data-8b-part="scene:deal" media="(prefers-reduced-motion: no-preference) and (scripting: enabled)">
+@property --events-deal { syntax: '<number>'; inherits: false; initial-value: 0; }
+@supports (animation-timeline: view()) and (order: sibling-index()) {
 @layer scenes {
-@property --overheard-p { syntax: '<number>'; inherits: true; initial-value: 0; }
-[data-8b-live] #overheard .oh__title { view-timeline: --overheard-title block; animation: overheard-wave linear both; animation-timeline: --overheard-title; animation-range: cover 0% cover 78vh; --overheard-amp: tan(atan2(min(4vw, 52px), 1px)); }
-[data-8b-live] #overheard .oh__title .c { display: inline-block; --overheard-a: calc(var(--overheard-amp) * pow(max(0, 1 - var(--overheard-p)), 1.3)); --overheard-ph: calc(var(--i) * 0.8 - var(--overheard-p) * 10); translate: 0 calc(var(--overheard-a) * sin(var(--overheard-ph)) * 1px); rotate: calc(var(--overheard-a) * cos(var(--overheard-ph)) * 0.16deg); }
-@keyframes overheard-wave { 0% { --overheard-p: 0; } 100% { --overheard-p: 1; } }
-[data-8b-live] #overheard .oh__row { padding: 0; overflow: clip; }
-[data-8b-live] #overheard .oh__track { display: flex; width: max-content; gap: 16px; animation: overheard-roll 70s linear infinite; }
-[data-8b-live] #overheard .oh__quote { flex: none; width: 330px; }
-[data-8b-live] #overheard .oh__row:focus-within .oh__track { animation-play-state: paused; }
-@media (hover: hover) and (pointer: fine) {
-  [data-8b-live] #overheard .oh__row:hover .oh__track { animation-play-state: paused; }
-}
-@keyframes overheard-roll { 0% { translate: 0 0; } 100% { translate: calc(-50% - 8px) 0; } }
-}
-</style>
-<style data-8b-part="scene:deal">
-@layer scenes {
-[data-8b-live] #events .ev__list > li { z-index: calc(var(--n) - var(--i)); position: relative; }
-[data-8b-live] #events .ev__list { view-timeline: --events-t1 block; view-timeline-inset: 0; }
-[data-8b-live] #events .ev__list > li:is(:nth-of-type(2), :nth-of-type(3), :nth-of-type(4), :nth-of-type(5)) { animation-timeline: --events-t1; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; transform: none; }
-[data-8b-live] #events .ev__list > li:nth-of-type(2) { animation-range: cover 18vh cover calc(40% - 14vh); }
-[data-8b-live] #events .ev__list > li:nth-of-type(3) { animation-range: cover calc(20% + 2vh) cover calc(60% - 30vh); }
-[data-8b-live] #events .ev__list > li:nth-of-type(4) { animation-range: cover calc(40% - 14vh) cover calc(80% - 46vh); }
-[data-8b-live] #events .ev__list > li:nth-of-type(5) { animation-range: cover calc(60% - 30vh) cover calc(100% - 62vh); }
-@keyframes events-li-ev-row-translate { 0% { translate: 0px var(--events-y, 0px); } 100% { translate: 0px 0px; } }
+#events .ev__list > li { z-index: calc(5 + var(--i) * -1); position: relative; }
+#events .ev__list { view-timeline: --events-t1 block; view-timeline-inset: 0; }
+#events .ev__list > li:is(:nth-of-type(2), :nth-of-type(3), :nth-of-type(4), :nth-of-type(5)) { animation-timeline: --events-t1; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; translate: 0px calc(var(--events-deal) * (var(--events-list-y) - var(--events-row-y) + 7px * var(--i))); }
+#events .ev__list > li:nth-of-type(2) { animation-range: cover 18vh cover calc(40% - 14vh); }
+#events .ev__list > li:nth-of-type(3) { animation-range: cover calc(20% + 2vh) cover calc(60% - 30vh); }
+#events .ev__list > li:nth-of-type(4) { animation-range: cover calc(40% - 14vh) cover calc(80% - 46vh); }
+#events .ev__list > li:nth-of-type(5) { animation-range: cover calc(60% - 30vh) cover calc(100% - 62vh); }
+#events .ev__list > li:is(:nth-of-type(2), :nth-of-type(4)) { animation-name: events-deal, events-li-ev-row-rotate; }
+#events .ev__list > li:is(:nth-of-type(3), :nth-of-type(5)) { animation-name: events-deal, events-li-ev-row-rotate-2; }
+@keyframes events-deal { 0% { --events-deal: 1; } 100% { --events-deal: 0; } }
 @keyframes events-li-ev-row-rotate { 0% { rotate: 2.4deg; } 100% { rotate: 0deg; } }
 @keyframes events-li-ev-row-rotate-2 { 0% { rotate: -1.8deg; } 100% { rotate: 0deg; } }
-[data-8b-live] #events .ev__list > li:nth-of-type(even) { animation-name: events-li-ev-row-translate, events-li-ev-row-rotate; }
-[data-8b-live] #events .ev__list > li:nth-of-type(odd):not(:first-of-type) { animation-name: events-li-ev-row-translate, events-li-ev-row-rotate-2; }
+}
 }
 </style>
-<script data-8b-part="motion-gate">
-if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.supports('animation-timeline: view()')) document.documentElement.setAttribute('data-8b-live', '');
-</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Free HTML brewery website template with scroll animations and no libraries — Loud Kettle","description":"Free HTML brewery website template with scroll animations and no libraries (GSAP build included), for a craft brewery, taproom or bar. One HTML file, MIT, with AGENTS.md for Claude Code, Cursor and Codex. By 8B.","url":"https://8b.com/templates/loud-kettle/","codeRepository":"https://github.com/8bsite/brewery-website-template","license":"https://opensource.org/licenses/MIT","programmingLanguage":["HTML","CSS","JavaScript"],"isAccessibleForFree":true,"image":"https://8bsite.github.io/brewery-website-template/previews/desktop.png","author":{"@type":"Organization","name":"8B","url":"https://8b.com/"}}</script>
 </head>
 <body>
 <!-- navigation: top bar: two-line wordmark, section links, Book a table button; phone menu overlay -->
-<header id="nav" data-8b-section="navigation">
+<header id="nav" data-8b-section="navigation" data-8b-bar="hide" data-8b-bar-after="112px">
   <a class="nav__brand" href="#opening" aria-label="Loud Kettle Brewing Co., back to the top">
     <span class="nav__word m-text-4">Loud Kettle</span>
     <span class="nav__sub m-text-5">Brewing Co.</span>
@@ -1079,11 +1095,11 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     </ul>
   </nav>
   <a class="m-btn nav__cta" href="#visit"><span class="m-btn__label">Book a table</span></a>
-  <button class="m-btn nav__menu" type="button" aria-expanded="false" aria-controls="menu"><span class="m-btn__label">Menu</span></button>
-  <div class="menu" id="menu" hidden>
+  <button class="m-btn nav__menu" type="button" popovertarget="menu"><span class="m-btn__label">Menu</span></button>
+  <div class="menu" id="menu" popover>
     <div class="menu__top">
       <span class="m-text-4">Loud Kettle</span>
-      <button class="m-iconbtn menu__close" type="button" aria-label="Close the menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
+      <button class="m-iconbtn menu__close" type="button" aria-label="Close the menu" popovertarget="menu" popovertargetaction="hide" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
     </div>
     <ul class="menu__links">
       <li><a class="m-link" href="#on-tap">On tap</a></li>
@@ -1095,16 +1111,16 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     </ul>
     <a class="m-btn" href="#visit"><span class="m-btn__label">Book a table</span></a>
   </div>
-</header>
+<span class="mark nav-mark-1" data-8b-motion="mark" data-8b-enter="0% toggle" style="top: 40px" aria-hidden="true" hidden></span></header>
 
 <main>
 <!-- opening: two-screen hero: headline, product photo on a brand-colour disc with three orbiting photos, then a manifesto sentence on the brand colour (demo: a pint and ingredients) (animation: scene:opening) -->
 <section id="opening" data-8b-section="opening" aria-labelledby="opening-title">
   <div class="op__track" aria-hidden="true"><div class="op__backdrop">
     <div class="op__orbit">
-      <div class="op__sat"><img src="https://images.unsplash.com/photo-1604587430725-41e97544d100?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8aG9wcyUyMGNvbmVzfGVufDF8Mnx8fDE3OTEzOTgwNjZ8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=110&q=60" alt="" fetchpriority="low" width="4000" height="4000"></div>
-      <div class="op__sat"><img src="https://images.unsplash.com/photo-1757670919588-1fe3b3df3dfa?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OXx8bWFsdCUyMGdyYWlucyUyMGJyZXdpbmd8ZW58MXwyfHx8MTc5MTM5ODA4N3ww&ixlib=rb-4.1.0&auto=format&fit=crop&w=110&q=60" alt="" fetchpriority="low" width="3000" height="3000"></div>
-      <div class="op__sat"><img src="https://images.unsplash.com/photo-1607007372717-d777f16ab987?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8M3x8Y2l0cnVzJTIwemVzdHxlbnwxfDJ8fHwxNzkxMzk4MDg4fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=110&q=60" alt="" fetchpriority="low" width="2775" height="2775"></div>
+      <div class="op__sat"><img src="https://images.unsplash.com/photo-1604587430725-41e97544d100?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8aG9wcyUyMGNvbmVzfGVufDF8Mnx8fDE3OTEzOTgwNjZ8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=100&q=60" alt="" fetchpriority="low" width="4000" height="4000"></div>
+      <div class="op__sat"><img src="https://images.unsplash.com/photo-1757670919588-1fe3b3df3dfa?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OXx8bWFsdCUyMGdyYWlucyUyMGJyZXdpbmd8ZW58MXwyfHx8MTc5MTM5ODA4N3ww&ixlib=rb-4.1.0&auto=format&fit=crop&w=100&q=60" alt="" fetchpriority="low" width="3000" height="3000"></div>
+      <div class="op__sat"><img src="https://images.unsplash.com/photo-1607007372717-d777f16ab987?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8M3x8Y2l0cnVzJTIwemVzdHxlbnwxfDJ8fHwxNzkxMzk4MDg4fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=100&q=60" alt="" fetchpriority="low" width="2775" height="2775"></div>
     </div>
     <div class="op__disc"><div class="op__disc-fill"></div></div>
   </div></div>
@@ -1125,9 +1141,10 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       </div>
       <p class="op__label op__label--r m-text-5">Static Haze · Hazy IPA 6.8%</p>
     </div>
+    <span class="mark op__mark-1" data-8b-motion="mark" data-8b-enter="0% toggle" style="top: 100%" aria-hidden="true" hidden></span>
   </div>
   <div class="op__screen op__screen--2">
-    <p class="op__manifesto m-text-6">We brew seven barrels at a time in an old tram shed, in a kettle that bangs like a drum kit <span class="op__chip"><img src="https://images.unsplash.com/photo-1709010454595-1e8328c9f3c3?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8ZGFyayUyMGJlZXIlMjBwb3J0ZXJ8ZW58MXwxfHx8MTc5MTM5ODE3MHww&ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=60" alt="" loading="lazy" width="2518" height="3777"></span> and we pour it forty feet from the tank <span class="op__chip"><img src="https://images.unsplash.com/photo-1766589220696-4c7d1654d476?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTB8fGJlZXIlMjB0YXAlMjBwb3VyaW5nfGVufDF8MXx8fDE3OTEzOTgwOTJ8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=60" alt="" loading="lazy" width="2000" height="2997"></span>. Grab a stool and act like you found us first.</p>
+    <p class="op__manifesto m-text-6">We brew seven barrels at a time in an old tram shed, in a kettle that bangs like a drum kit <span class="op__chip"><img src="https://images.unsplash.com/photo-1709010454595-1e8328c9f3c3?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8ZGFyayUyMGJlZXIlMjBwb3J0ZXJ8ZW58MXwxfHx8MTc5MTM5ODE3MHww&ixlib=rb-4.1.0&auto=format&fit=crop&w=110&q=60" alt="" loading="lazy" width="2518" height="3777"></span> and we pour it forty feet from the tank <span class="op__chip"><img src="https://images.unsplash.com/photo-1766589220696-4c7d1654d476?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTB8fGJlZXIlMjB0YXAlMjBwb3VyaW5nfGVufDF8MXx8fDE3OTEzOTgwOTJ8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=110&q=60" alt="" loading="lazy" width="2000" height="2997"></span>. Grab a stool and act like you found us first.</p>
     <p class="op__sign m-text-5">Loud Kettle Brewing Co. · Strip District, Pittsburgh · since 2019</p>
   </div>
 </section>
@@ -1140,7 +1157,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <figure class="ns__float ns__float--4" data-far><img src="https://images.unsplash.com/photo-1708884867025-9a9b3ebb6b16?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OHx8Y2l0cnVzJTIwemVzdHxlbnwxfDJ8fHwxNzkxMzk4MDg4fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=230&q=60" width="4200" height="4199" alt="" loading="lazy"></figure>
   </div>
   <h2 class="ns__title m-text-2" id="ns-title">Four things that never go in the kettle</h2>
-  <ul class="ns__list" data-8b-items=":scope > li" data-8b-fixed="4">
+  <ul class="ns__list" data-8b-items data-8b-fixed="4">
     <li class="ns__card" style="--no-shortcuts-li-ns-card-rotate-from: -22deg; --no-shortcuts-li-ns-card-rotate-to: -2deg; --no-shortcuts-li-ns-card-rotate-from-m: -13deg">
       <p class="m-tag">No syrup shortcuts</p>
       <div class="m-surface ns__body"><p class="m-text">Grain gets milled here at six in the morning and mashed by hand. The spent grain goes to a pig farm up the Allegheny, and the pigs have opinions.</p></div>
@@ -1163,7 +1180,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 <!-- on-tap: giant outlined word over five product cards in a staircase, each in its own colour (demo: the beers on tap) (animation: scene:pour-steps) -->
 <section id="on-tap" data-8b-section="on-tap" aria-labelledby="tap-title">
   <h2 class="tap__title" id="tap-title"><span class="m-text-2 tap__small">What's</span> <span class="m-text-3 tap__big" style="--len:7">pouring</span></h2>
-  <ul class="tap__stairs" data-8b-items=":scope > li" data-8b-fixed="5">
+  <ul class="tap__stairs" data-8b-items data-8b-fixed="5">
     <li class="tap__card tap__card--1">
       <div class="tap__fill" aria-hidden="true"></div>
       <h3 class="m-text-4 tap__name">Porch Crusher</h3>
@@ -1212,7 +1229,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   <div class="fl__intro">
     <h2 class="fl__title" id="fl-title" data-8b-motion="rise" data-8b-split="lines"><span class="m-text-2">Build </span><span class="m-text-2">a </span><span class="m-text-2">flight</span> <span class="m-text-3">of </span><span class="m-text-3">four.</span> <span class="m-text-2">$14</span></h2>
     <p class="m-text fl__lede">Four five-ounce pours, your pick of whatever's on. Tap a beer to drop it in the next empty slot, tap a slot to send it back, then show the bar.</p>
-    <ul class="fl__chips" data-8b-items=":scope > li">
+    <ul class="fl__chips" data-8b-items>
       <li><button class="fl__chip" type="button" style="--fl-c: var(--color-5)"><span class="fl__swatch" aria-hidden="true"></span><span class="m-text-4 fl__name">Porch Crusher</span><span class="m-text-5 fl__meta">Pale ale · 5.2%</span></button></li>
       <li><button class="fl__chip" type="button" style="--fl-c: var(--color-4)"><span class="fl__swatch" aria-hidden="true"></span><span class="m-text-4 fl__name">Static Haze</span><span class="m-text-5 fl__meta">Hazy IPA · 6.8%</span></button></li>
       <li><button class="fl__chip" type="button" style="--fl-c: var(--color-6)"><span class="fl__swatch" aria-hidden="true"></span><span class="m-text-4 fl__name">Red Siren</span><span class="m-text-5 fl__meta">Irish red · 5.6%</span></button></li>
@@ -1244,7 +1261,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <svg class="bd__arc" viewBox="0 0 1000 200" aria-hidden="true"><path id="bd-arc-path" d="M 30 196 Q 500 -40 970 196" fill="none"/><text class="m-text-2"><textPath href="#bd-arc-path" startOffset="50%" text-anchor="middle">From grain to glass</textPath></text></svg>
     </h2>
     <div class="bd__rim" aria-hidden="true"></div>
-    <ol class="bd__wheel" data-8b-items=":scope > li" data-8b-fixed="5">
+    <ol class="bd__wheel" data-8b-items data-8b-fixed="5">
       <li class="bd__station">
         <p class="m-text-3 bd__num" aria-hidden="true">01</p>
         <h3 class="m-tag bd__tag">Mill and mash</h3>
@@ -1255,25 +1272,25 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         <p class="m-text-3 bd__num" aria-hidden="true">02</p>
         <h3 class="m-tag bd__tag">The loud boil</h3>
         <p class="m-text bd__text">Ninety minutes at a rolling boil. The kettle rattles its lid, hops go in three times, and the street smells like toast and pine.</p>
-        <img class="bd__photo" src="https://images.unsplash.com/photo-1573730037815-baace9b29fce?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8YnJld2luZyUyMGtldHRsZSUyMHN0ZWFtfGVufDF8MXx8fDE3OTEzOTgwOTB8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=300&q=60" width="3024" height="4032" alt="Copper brewing kettles in a brewhouse" loading="lazy">
+        <img class="bd__photo" src="https://images.unsplash.com/photo-1573730037815-baace9b29fce?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8YnJld2luZyUyMGtldHRsZSUyMHN0ZWFtfGVufDF8MXx8fDE3OTEzOTgwOTB8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=220&q=60" width="3024" height="4032" alt="Copper brewing kettles in a brewhouse" loading="lazy">
       </li>
       <li class="bd__station">
         <p class="m-text-3 bd__num" aria-hidden="true">03</p>
         <h3 class="m-tag bd__tag">Slow ferment</h3>
         <p class="m-text bd__text">Yeast does the real work for two weeks in steel tanks named after retired tram drivers. We check the temperature and say thanks.</p>
-        <img class="bd__photo" src="https://images.unsplash.com/photo-1532634786-c8f8c46a0062?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8YnJld2VyeSUyMG1hc2glMjB0dW58ZW58MXwwfHx8MTc5MTM5ODA4OXww&ixlib=rb-4.1.0&auto=format&fit=crop&w=350&q=60" width="7952" height="5304" alt="Stainless steel fermentation tanks in a row" loading="lazy">
+        <img class="bd__photo" src="https://images.unsplash.com/photo-1532634786-c8f8c46a0062?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8YnJld2VyeSUyMG1hc2glMjB0dW58ZW58MXwwfHx8MTc5MTM5ODA4OXww&ixlib=rb-4.1.0&auto=format&fit=crop&w=320&q=60" width="7952" height="5304" alt="Stainless steel fermentation tanks in a row" loading="lazy">
       </li>
       <li class="bd__station">
         <p class="m-text-3 bd__num" aria-hidden="true">04</p>
         <h3 class="m-tag bd__tag">Cold rest</h3>
         <p class="m-text bd__text">Everything rests cold until it's bright and calm. Lagers get six weeks of it; the hazy stuff gets three days and a pep talk.</p>
-        <img class="bd__photo" src="https://images.unsplash.com/photo-1695369211855-b45c6f903d96?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTF8fGJyZXdlcnklMjBtYXNoJTIwdHVufGVufDF8MHx8fDE3OTEzOTgwODl8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=400&q=60" width="3957" height="2968" alt="A brewery cellar filled with conditioning tanks" loading="lazy">
+        <img class="bd__photo" src="https://images.unsplash.com/photo-1695369211855-b45c6f903d96?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTF8fGJyZXdlcnklMjBtYXNoJTIwdHVufGVufDF8MHx8fDE3OTEzOTgwODl8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=290&q=60" width="3957" height="2968" alt="A brewery cellar filled with conditioning tanks" loading="lazy">
       </li>
       <li class="bd__station">
         <p class="m-text-3 bd__num" aria-hidden="true">05</p>
         <h3 class="m-tag bd__tag">Tank to tap</h3>
         <p class="m-text bd__text">Bright tanks feed the taps through forty feet of chilled line. Nothing is bottled, trucked or warmed up before it hits your glass.</p>
-        <img class="bd__photo" src="https://images.unsplash.com/photo-1744481417845-a1576455b5a4?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8YmVlciUyMHRhcCUyMHBvdXJpbmd8ZW58MXwxfHx8MTc5MTM5ODA5Mnww&ixlib=rb-4.1.0&auto=format&fit=crop&w=260&q=60" width="5464" height="8192" alt="A bartender pouring beer from a tap into a glass" loading="lazy">
+        <img class="bd__photo" src="https://images.unsplash.com/photo-1744481417845-a1576455b5a4?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8YmVlciUyMHRhcCUyMHBvdXJpbmd8ZW58MXwxfHx8MTc5MTM5ODA5Mnww&ixlib=rb-4.1.0&auto=format&fit=crop&w=220&q=60" width="5464" height="8192" alt="A bartender pouring beer from a tap into a glass" loading="lazy">
       </li>
     </ol>
   </div>
@@ -1289,7 +1306,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <figure class="tr__main"><img src="https://images.unsplash.com/photo-1720694924759-2a2daaa98987?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8M3x8dGFwcm9vbSUyMGJhciUyMGludGVyaW9yfGVufDF8MHx8fDE3OTEzOTgwOTN8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=1340&q=60" width="8039" height="5359" alt="A long wooden bar with stools under warm pendant lights" loading="lazy"></figure>
     <figure class="tr__side tr__side--1"><img src="https://images.unsplash.com/photo-1569937755861-22f34e3ce88f?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OHx8YnJld2VyeSUyMHRhcHJvb20lMjBwZW9wbGV8ZW58MXwwfHx8MTc5MTM5ODA5NHww&ixlib=rb-4.1.0&auto=format&fit=crop&w=660&q=60" width="6720" height="4480" alt="Friends laughing over pints at a taproom table" loading="lazy"></figure>
     <figure class="tr__side tr__side--2"><img src="https://images.unsplash.com/photo-1649798510566-4a52cd4fe463?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8M3x8YnJld2VyeSUyMHRhcHJvb20lMjBwZW9wbGV8ZW58MXwwfHx8MTc5MTM5ODA5NHww&ixlib=rb-4.1.0&auto=format&fit=crop&w=660&q=60" width="6720" height="4480" alt="A tasting flight on a wooden table between friends" loading="lazy"></figure>
-    <ul class="tr__facts" data-8b-items=":scope > li">
+    <ul class="tr__facts" data-8b-items>
       <li class="tr__fact" data-8b-motion="hang">
         <p class="m-tag">Open seven days</p>
         <div class="m-surface tr__body"><p class="m-text">From 3 pm on weekdays and noon at weekends. Last call is called loudly, so nobody misses it.</p></div>
@@ -1311,7 +1328,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   <h2 class="m-text-3 oh__title" id="oh-title" style="--len:9" data-8b-split="chars">Overheard</h2>
   <p class="m-text-6 oh__lede">Things said at the bar, written down by the bartenders, printed here with permission and a free pint.</p>
   <div class="oh__row">
-    <ul class="oh__track" data-8b-items=":scope > li">
+    <ul class="oh__track" data-8b-items data-8b-copies="1 children">
       <li class="oh__quote"><p class="m-tag">Dana, Thursdays</p><blockquote class="m-surface oh__body"><p class="m-text">“I came in for one Static Haze. That was in March.”</p></blockquote></li>
       <li class="oh__quote"><p class="m-tag">Marcus, table six</p><blockquote class="m-surface oh__body"><p class="m-text">“The stout tastes like the best breakfast I've never had. Is it too early? It's 4 pm. Fine.”</p></blockquote></li>
       <li class="oh__quote"><p class="m-tag">Priya, first visit</p><blockquote class="m-surface oh__body"><p class="m-text">“My dog got a biscuit before I got a menu, and honestly that's the right order.”</p></blockquote></li>
@@ -1325,7 +1342,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 <!-- faq: questions and answers (native <details>), sticky heading on desktop -->
 <section id="faq" data-8b-section="faq" aria-labelledby="faq-title">
   <h2 class="m-text-2 faq__title" id="faq-title" data-8b-motion="rise" data-8b-split="lines">Ask the bar</h2>
-  <div class="faq__list" data-8b-items=":scope > details">
+  <div class="faq__list" data-8b-items>
     <details class="faq__item">
       <summary class="faq__q"><span class="m-text-4">Can I bring my dog?</span><span class="faq__icon" aria-hidden="true"></span></summary>
       <p class="m-text faq__a">Yes, inside and on the patio, as long as they're leashed and friendly. Water bowls are by the door and the biscuits live behind the bar.</p>
@@ -1356,28 +1373,28 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 <!-- events: list of dated events as ticket rows: date stub, title, text, price and time (animation: scene:deal) -->
 <section id="events" data-8b-section="events" aria-labelledby="ev-title">
   <h2 class="ev__title" id="ev-title"><span class="m-text-2">Loud</span> <span class="m-text-3">nights</span></h2>
-  <ol class="ev__list" data-8b-items=":scope > li" data-8b-fixed="5">
-    <li class="ev__row m-surface">
+  <ol class="ev__list" data-8b-items data-8b-box="events-list@section" data-8b-fixed="5">
+    <li class="ev__row m-surface" data-8b-box="events-row">
       <p class="ev__date"><span class="m-text-4 ev__day">Thu 15</span><span class="m-text-5">October</span></p>
       <div class="ev__main"><h3 class="m-text-4">Quiz night, but loud</h3><p class="m-text">Teams of six, eight rounds, one round entirely about Pittsburgh bridges. The winners drink free for the night.</p></div>
       <p class="m-text-5 ev__price">Free · 7 pm</p>
     </li>
-    <li class="ev__row m-surface">
+    <li class="ev__row m-surface" data-8b-box="events-row">
       <p class="ev__date"><span class="m-text-4 ev__day">Sat 17</span><span class="m-text-5">October</span></p>
       <div class="ev__main"><h3 class="m-text-4">Release day: Peach Feedback</h3><p class="m-text">The first cans of our peach sour. Doors at noon, four-packs until they're gone, one per person in the line.</p></div>
       <p class="m-text-5 ev__price">Free · 12 pm</p>
     </li>
-    <li class="ev__row m-surface">
+    <li class="ev__row m-surface" data-8b-box="events-row">
       <p class="ev__date"><span class="m-text-4 ev__day">Fri 23</span><span class="m-text-5">October</span></p>
       <div class="ev__main"><h3 class="m-text-4">Live: The Allegheny Rattlers</h3><p class="m-text">Three-piece bluegrass with no amplifiers and a lot of stomping. The kettle sits this one out.</p></div>
       <p class="m-text-5 ev__price">$10 · 8 pm</p>
     </li>
-    <li class="ev__row m-surface">
+    <li class="ev__row m-surface" data-8b-box="events-row">
       <p class="ev__date"><span class="m-text-4 ev__day">Sun 25</span><span class="m-text-5">October</span></p>
       <div class="ev__main"><h3 class="m-text-4">Brew day open house</h3><p class="m-text">Watch a mash-in, taste straight from the tanks and ask the brewers anything. A flight is included.</p></div>
       <p class="m-text-5 ev__price">$18 · 11 am</p>
     </li>
-    <li class="ev__row m-surface">
+    <li class="ev__row m-surface" data-8b-box="events-row">
       <p class="ev__date"><span class="m-text-4 ev__day">Sat 31</span><span class="m-text-5">October</span></p>
       <div class="ev__main"><h3 class="m-text-4">Costumes and dark beers</h3><p class="m-text">Night Shift on nitro, a smoked porter from the back tank and a prize for the best costume that still fits on a bar stool.</p></div>
       <p class="m-text-5 ev__price">Free · 7 pm</p>
@@ -1390,7 +1407,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   <h2 class="vi__title" id="vi-title" data-8b-motion="rise" data-8b-split="lines"><span class="m-text-3">Come</span> <span class="m-text-2">thirsty</span></h2>
   <div class="vi__grid">
     <figure class="vi__photo"><img src="https://images.unsplash.com/photo-1677156403423-da8e142d80ee?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8M3x8YnJpY2slMjB3YXJlaG91c2UlMjBleHRlcmlvciUyMG5pZ2h0fGVufDF8MHx8fDE3OTEzOTgwOTV8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=970&q=60" width="5184" height="3888" alt="An old brick depot building with wall lamps lit at night" loading="lazy"></figure>
-    <ul class="vi__facts" data-8b-items=":scope > li">
+    <ul class="vi__facts" data-8b-items>
       <li class="vi__fact" data-8b-motion="hang">
         <p class="m-tag">Find us</p>
         <div class="m-surface vi__body">
@@ -1416,7 +1433,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         </div>
       </li>
     </ul>
-    <form data-8b-placeholder="form" class="vi__form m-surface" action="#" method="post" novalidate data-sent="Thanks! We'll call you within a day to sort out the details." data-invalid="Please fill in your name, a valid email and a date.">
+    <form data-8b-placeholder="form" class="vi__form m-surface" action="#" method="post" data-sent="Thanks! We'll call you within a day to sort out the details." data-invalid="Please fill in your name, a valid email and a date.">
       <h3 class="m-tag vi__form-tag">Book the back room</h3>
       <div class="vi__fields">
         <label class="vi__field"><span class="m-text-5">Name</span><input class="m-field" type="text" name="name" autocomplete="name" required></label>
@@ -1455,7 +1472,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
         <li><a class="m-link" href="#visit">Visit</a></li>
       </ul>
     </nav>
-    <form data-8b-placeholder="form" class="ft__cell ft__club" action="#" method="post" novalidate data-sent="You're in. The first email lands on the next release day." data-invalid="That email doesn't look right.">
+    <form data-8b-placeholder="form" class="ft__cell ft__club" action="#" method="post" data-sent="You're in. The first email lands on the next release day." data-invalid="That email doesn't look right.">
       <h2 class="m-text-4">Join the Kettle Club</h2>
       <p class="m-text ft__note">New releases, can drops and the odd free pint. One email a month, never more.</p>
       <div class="ft__field">
@@ -1476,163 +1493,81 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   </div>
 </footer>
 
-<script data-8b-part="section-script:nav">
+<script data-8b-part="8b">
 (() => {
-  const nav = document.getElementById('nav');
-  const menu = document.getElementById('menu');
-  const openButton = nav.querySelector('.nav__menu');
-  const closeButton = nav.querySelector('.menu__close');
-  let lastY = scrollY, travel = 0;
-  const onScroll = () => {
-    const y = scrollY, delta = y - lastY;
-    lastY = y;
-    nav.toggleAttribute('data-scrolled', y > 40);
-    if (!menu.hidden) return;
-    if (Math.sign(delta) !== Math.sign(travel)) travel = 0;
-    travel += delta;
-    if (y < 120 || travel < -12) nav.removeAttribute('data-hidden');
-    else if (travel > 12) nav.setAttribute('data-hidden', '');
-  };
-  addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-  const setMenu = open => {
-    menu.hidden = !open;
-    openButton.setAttribute('aria-expanded', String(open));
-    if (open) { window.motionKit?.wheel?.stop(); closeButton.focus(); }
-    else { window.motionKit?.wheel?.start(); openButton.focus(); }
-  };
-  openButton.addEventListener('click', () => setMenu(true));
-  closeButton.addEventListener('click', () => setMenu(false));
-  menu.addEventListener('click', event => { if (event.target.closest('a')) { menu.hidden = true; openButton.setAttribute('aria-expanded', 'false'); window.motionKit?.wheel?.start(); } });
-  addEventListener('keydown', event => { if (event.key === 'Escape' && !menu.hidden) setMenu(false); });
-})();
-</script>
-<script data-8b-part="section-script:opening">
-(() => {
-  const opening = document.getElementById('opening');
-  const screen = opening.querySelector('.op__screen--1');
-  new IntersectionObserver(([entry]) => opening.toggleAttribute('data-loops-paused', !entry.isIntersecting)).observe(screen);
-})();
-</script>
-<script data-8b-part="section-script:flights">
-(() => {
-  const section = document.getElementById('flights');
-  const slotBox = section.querySelector('.fl__slots');
-  const slots = [...slotBox.querySelectorAll('.fl__slot')];
-  const chips = [...section.querySelectorAll('.fl__chip')];
-  const summary = section.querySelector('.fl__summary');
-  const count = section.querySelector('.fl__count');
-  const save = section.querySelector('.fl__save');
-  const status = section.querySelector('.fl__status');
-  const picks = slots.map(() => null);
-  const render = () => {
-    slots.forEach((slot, i) => {
-      const pick = picks[i];
-      slot.toggleAttribute('data-filled', Boolean(pick));
-      if (pick) slot.style.setProperty('--fl-c', pick.color); else slot.style.removeProperty('--fl-c');
-      const label = pick ? slotBox.dataset.labelFilled.replace('{beer}', pick.name) : slotBox.dataset.labelEmpty;
-      slot.setAttribute('aria-label', label.replace('{n}', i + 1));
-    });
-    const chosen = picks.filter(Boolean);
-    count.textContent = count.dataset.template.replace('{n}', chosen.length);
-    summary.textContent = chosen.length ? chosen.map(pick => pick.name).join(' · ') : summary.dataset.empty;
-    save.disabled = chosen.length < slots.length;
-  };
-  chips.forEach(chip => chip.addEventListener('click', () => {
-    const free = picks.indexOf(null);
-    if (free < 0) { status.textContent = status.dataset.full; return; }
-    picks[free] = { name: chip.querySelector('.fl__name').textContent.trim(), color: getComputedStyle(chip).getPropertyValue('--fl-c').trim() };
-    status.textContent = '';
-    render();
-  }));
-  slots.forEach((slot, i) => slot.addEventListener('click', () => {
-    if (!picks[i]) return;
-    picks[i] = null;
-    status.textContent = '';
-    render();
-  }));
-  save.addEventListener('click', () => {
-    status.textContent = status.dataset.saved.replace('{list}', picks.map(pick => pick.name).join(', '));
-  });
-  render();
-})();
-</script>
-<script data-8b-part="section-script:visit">
-(() => {
-  const form = document.querySelector('#visit .vi__form');
-  const status = form.querySelector('.vi__status');
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    if (!form.checkValidity()) { status.textContent = form.dataset.invalid; form.querySelector(':invalid')?.focus(); return; }
-    status.textContent = form.dataset.sent;
-    form.reset();
-  });
-})();
-</script>
-<script data-8b-part="section-script:footer">
-(() => {
-  const form = document.querySelector('#footer .ft__club');
-  const status = form.querySelector('.ft__status');
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    if (!form.checkValidity()) { status.textContent = form.dataset.invalid; form.querySelector('input').focus(); return; }
-    status.textContent = form.dataset.sent;
-    form.reset();
-  });
-})();
-</script>
-<script data-8b-part="motion-kit">
-(() => {
-const live = document.documentElement.hasAttribute('data-8b-live');
+const root = document.documentElement;
+const live = matchMedia('(prefers-reduced-motion: no-preference)').matches
+&& CSS.supports('animation-timeline: view()') && CSS.supports('order: sibling-index()');
+const ready = fn => document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn, { once: true }) : fn();
+const sheet = css => { const s = new CSSStyleSheet(); s.replaceSync(css); document.adoptedStyleSheets = [...document.adoptedStyleSheets, s]; };
+const guard = (name, fn) => { try { fn(); } catch (error) { console.error(`[8b] ${name} failed`, error); } };
 const measures = new Set();
 let queued = false;
-const run = fn => { try { fn(); } catch (error) { console.error('[motion-kit] measure failed', error); } };
-const remeasure = () => {
-if (queued) return;
-queued = true;
-requestAnimationFrame(() => { queued = false; measures.forEach(run); realign(); });
-};
-const realign = () => document.getAnimations().forEach(animation => {
-if (animation.timeline && animation.timeline !== document.timeline && animation.playState === 'running') { animation.pause(); animation.play(); }
-});
-window.motionKit = {
-live,
-box(element) {
+const measure = fn => { measures.add(fn); guard('measure', fn); };
+const remeasure = () => { if (queued) return; queued = true; requestAnimationFrame(() => { queued = false; measures.forEach(fn => guard('measure', fn)); }); };
+const box = element => {
 if (!(element instanceof HTMLElement)) { const r = element.getBoundingClientRect(); return { x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height }; }
 let x = 0, y = 0, node = element;
 while (node) { x += node.offsetLeft; y += node.offsetTop; node = node.offsetParent; }
 return { x, y, w: element.offsetWidth, h: element.offsetHeight };
-},
-set(element, vars) { for (const [name, value] of Object.entries(vars)) element.style.setProperty(name, String(value)); },
-measure(fn) { if (!live) return; measures.add(fn); run(fn); },
-scene(id, fn) {
-if (!live) return;
-try { fn(); } catch (error) {
-console.error(`[motion-kit] scene ${id} failed; its section stays static`, error);
-document.querySelector(`style[data-8b-part="scene:${id}"]`)?.setAttribute('media', 'not all');
-}
-}
 };
-if (!live) { window.motionReady = Promise.resolve(); return; }
-const number = () => document.querySelectorAll('[data-8b-items]').forEach(group => {
-let items;
-try { items = [...group.querySelectorAll(group.getAttribute('data-8b-items'))]; } catch { return; }
-items.forEach((item, index) => { item.style.setProperty('--i', index); item.style.setProperty('--n', items.length); });
-});
-number();
-measures.add(number);
-requestAnimationFrame(realign);
+let settled;
+window.motionReady = new Promise(resolve => { settled = resolve; });
+
+ready(() => {
+if (live) guard('copies', () => document.querySelectorAll('[data-8b-copies]').forEach(element => {
+const [count, mode] = element.getAttribute('data-8b-copies').trim().split(/\s+/);
+const n = Math.max(0, parseInt(count, 10) || 0);
+const sources = mode === 'children' ? [...element.children] : [element];
+const clean = copy => {
+copy.removeAttribute('data-8b-copies');
+copy.setAttribute('aria-hidden', 'true');
+copy.setAttribute('inert', '');
+copy.classList.add('is-copy');
+[copy, ...copy.querySelectorAll('[id]')].forEach(node => node.removeAttribute('id'));
+[copy, ...copy.querySelectorAll('[data-8b-box]')].forEach(node => node.removeAttribute('data-8b-box'));
+copy.querySelectorAll('img').forEach(img => { img.alt = ''; img.removeAttribute('fetchpriority'); });
+if (copy.tagName === 'IMG') { copy.alt = ''; copy.removeAttribute('fetchpriority'); }
+};
+sources.forEach(source => { source.style.setProperty('--copy', 0); source.style.setProperty('--copies', n); });
+let anchor = element;
+for (let k = 1; k <= n; k++) {
+const made = sources.map(source => { const copy = source.cloneNode(true); clean(copy); copy.style.setProperty('--copy', k); return copy; });
+if (mode === 'children') element.append(...made);
+else { anchor.after(made[0]); anchor = made[0]; }
+}
+}));
+
 new ResizeObserver(remeasure).observe(document.body);
-document.fonts?.ready.then(remeasure);
+document.fonts.ready.then(remeasure);
 addEventListener('load', remeasure);
-window.motionReady = (document.fonts?.ready ?? Promise.resolve()).then(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-})();
-(() => {
-const kit = window.motionKit;
-if (!kit.live || !matchMedia('(pointer: fine)').matches) return;
-let target = scrollY, current = scrollY, last = 0, running = false, paused = false;
+
+guard('box', () => {
+const boxes = [...document.querySelectorAll('[data-8b-box]')];
+measure(() => {
+const writes = [[root, '--doc-h', root.scrollHeight + 'px']], bases = new Map();
+for (const element of boxes) {
+const section = element.closest('[data-8b-section]') || root;
+if (!bases.has(section)) bases.set(section, box(section));
+const own = box(element), base = bases.get(section);
+const values = { x: own.x - base.x, y: own.y - base.y, px: own.x, py: own.y, w: own.w, h: own.h, cw: element.clientWidth, ch: element.clientHeight, sw: element.scrollWidth, sh: element.scrollHeight };
+for (const token of element.getAttribute('data-8b-box').trim().split(/\s+/)) {
+const [name, where] = token.split('@');
+const target = where === 'section' ? section : where === 'html' ? root : element;
+for (const [key, value] of Object.entries(values)) {
+const rounded = Math.round(value * 100) / 100;
+writes.push([target, `--${name}-${key}`, rounded + 'px'], [target, `--${name}-${key}-n`, rounded]);
+}
+}
+}
+for (const [target, name, value] of writes) target.style.setProperty(name, value);
+});
+});
+
+if (live && matchMedia('(pointer: fine)').matches) guard('wheel', () => {
+let target = scrollY, current = scrollY, last = 0, running = false;
 const inner = (node, dy) => {
-for (; node && node !== document.body && node !== document.documentElement; node = node.parentElement) {
+for (; node && node !== document.body && node !== root; node = node.parentElement) {
 if (!/(auto|scroll)/.test(getComputedStyle(node).overflowY) || node.scrollHeight <= node.clientHeight) continue;
 if (dy > 0 ? node.scrollTop + node.clientHeight < node.scrollHeight - 1 : node.scrollTop > 0) return true;
 }
@@ -1646,50 +1581,35 @@ scrollTo({ top: current, behavior: 'instant' });
 if (current !== target) requestAnimationFrame(step); else running = false;
 };
 addEventListener('wheel', event => {
-if (paused || event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY) || inner(event.target, event.deltaY)) return;
+if (event.ctrlKey || document.querySelector(':popover-open') || Math.abs(event.deltaX) > Math.abs(event.deltaY) || inner(event.target, event.deltaY)) return;
 event.preventDefault();
 if (!running) target = current = scrollY;
 const unit = event.deltaMode === 1 ? 40 : event.deltaMode === 2 ? innerHeight : 1;
-target = Math.max(0, Math.min(document.documentElement.scrollHeight - innerHeight, target + event.deltaY * unit * 0.95));
+target = Math.max(0, Math.min(root.scrollHeight - innerHeight, target + event.deltaY * unit * 0.95));
 if (!running) { running = true; last = performance.now(); requestAnimationFrame(step); }
 }, { passive: false });
-kit.wheel = { stop() { paused = true; }, start() { paused = false; } };
-})();
-(() => {
-const kit = window.motionKit;
-if (!kit.live) return;
-const at = element => {
-const own = /^(\d{1,3}(?:\.\d+)?)%$/.exec((element.getAttribute('data-8b-enter') || '').trim());
-return own && +own[1] <= 100 ? own[1] / 100 : 0.88;
-};
-let pending = [...document.querySelectorAll('[data-8b-motion]')].map(element => ({ element, y: 0, at: at(element) }));
-let queued = false;
-const check = () => {
-queued = false;
-pending = pending.filter(item => {
-if (item.y > scrollY + innerHeight * item.at) return true;
-item.element.classList.add('is-in');
-return false;
 });
+
+if (live) guard('enter', () => {
+const at = element => { const own = parseFloat(element.getAttribute('data-8b-enter')); return own >= 0 && own <= 100 ? own / 100 : 0.88; };
+let pending = [...document.querySelectorAll('[data-8b-motion]')].map(element => ({ element, y: 0, at: at(element), back: /\btoggle\b/.test(element.getAttribute('data-8b-enter')) }));
+let checking = false;
+const check = () => {
+checking = false;
+pending = pending.filter(item => { const out = item.y >= scrollY + innerHeight * item.at; item.element.classList.toggle('is-in', !out); return out || item.back; });
 };
-const queue = () => { if (!queued) { queued = true; requestAnimationFrame(check); } };
-kit.measure(() => { pending.forEach(item => { item.y = kit.box(item.element).y; }); queue(); });
+const queue = () => { if (!checking) { checking = true; requestAnimationFrame(check); } };
+measure(() => { pending.forEach(item => { item.y = box(item.element).y; }); queue(); });
 addEventListener('scroll', queue, { passive: true });
-})();
-(() => {
-const kit = window.motionKit;
-if (!kit.live) return;
-const sheet = new CSSStyleSheet();
-sheet.replaceSync('.line{display:block;overflow:clip;padding-block:.12em;margin-block:-.12em}.line:not(:last-child){margin-bottom:0}.line+.line{margin-top:-.24em}.line+.line>.line__in{text-indent:0}:where(h1,h2,h3,h4,h5,h6,p,div,blockquote,figcaption,dd,dt):where([data-8b-split="lines"]:has(>.line)){display:flow-root}.line__in{display:block}.kit-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}');
-document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
-const sources = new WeakMap(), widths = new WeakMap();
-const graphemes = typeof Intl.Segmenter === 'function'
-? text => [...new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(text)].map(part => part.segment)
-: text => [...text];
+});
+
+if (live) guard('split', () => {
+sheet('[data-8b-split=lines]>.line{display:block;overflow:clip;padding-block:.12em;margin-block:-.12em}[data-8b-split=lines]>.line:not(:last-child){margin-bottom:0}[data-8b-split=lines]>.line+.line{margin-top:-.24em}.line+.line>.line__in{text-indent:0}:where(h1,h2,h3,h4,h5,h6,p,div,blockquote,figcaption,dd,dt):where([data-8b-split="lines"]:has(>.line)){display:flow-root}.line__in{display:block}.kit-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}');
+const sources = new WeakMap(), widths = new WeakMap(), segmenter = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
 const span = (className, text) => { const element = document.createElement('span'); element.className = className; if (text != null) element.textContent = text; return element; };
 const split = element => {
-const mode = element.getAttribute('data-8b-split');
-if (sources.has(element)) element.innerHTML = sources.get(element); else sources.set(element, element.innerHTML);
+const mode = element.getAttribute('data-8b-split'), again = sources.has(element);
+if (again) element.innerHTML = sources.get(element); else sources.set(element, element.innerHTML);
 const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT), texts = [];
 while (walker.nextNode()) texts.push(walker.currentNode);
 let index = 0;
@@ -1701,11 +1621,8 @@ if (/^\s+$/.test(piece)) { fragment.append(piece); continue; }
 const word = span('w');
 if (mode === 'chars') {
 word.setAttribute('aria-hidden', 'true');
-for (const character of graphemes(piece)) { const c = span('c', character); c.style.setProperty('--i', index++); word.append(c); }
-} else {
-word.textContent = piece;
-if (mode === 'words') word.style.setProperty('--i', index++);
-}
+for (const part of segmenter.segment(piece)) { const c = span('c', part.segment); c.style.setProperty('--i', index++); word.append(c); }
+} else { word.textContent = piece; if (mode === 'words') word.style.setProperty('--i', index++); }
 fragment.append(word);
 }
 node.replaceWith(fragment);
@@ -1716,22 +1633,17 @@ const lines = [];
 let top = null;
 for (const child of [...element.childNodes]) {
 const probe = child.nodeType === 1 ? child : null;
-const at = probe ? probe.getBoundingClientRect().top : top;
-if (probe && (top === null || Math.abs(at - top) > 2)) { lines.push([]); top = at; }
+const y = probe ? probe.getBoundingClientRect().top : top;
+if (probe && (top === null || Math.abs(y - top) > 2)) { lines.push([]); top = y; }
 if (!lines.length) lines.push([]);
 lines.at(-1).push(child);
 }
-lines.forEach((nodes, i) => {
-const line = span('line'), inner = span('line__in');
-line.style.setProperty('--i', i);
-nodes[0].before(line);
-inner.append(...nodes);
-line.append(inner);
-});
+lines.forEach((nodes, i) => { const line = span('line'), inner = span('line__in'); line.style.setProperty('--i', i); nodes[0].before(line); inner.append(...nodes); line.append(inner); });
 index = lines.length;
 widths.set(element, element.clientWidth);
 }
 element.style.setProperty('--n', index);
+if (again) element.getAnimations({ subtree: true }).forEach(animation => { if (animation.timeline === document.timeline) try { animation.finish(); } catch {} });
 };
 const pending = [];
 let busy = false;
@@ -1740,69 +1652,67 @@ if (busy) return;
 const element = pending.shift();
 if (!element) return;
 busy = true;
-setTimeout(() => { try { split(element); } catch (error) { console.error('[motion-kit] split failed', error); } busy = false; drain(); }, 0);
+setTimeout(() => { guard('split', () => split(element)); busy = false; drain(); }, 0);
 };
-const near = new IntersectionObserver(entries => entries.forEach(entry => {
-if (!entry.isIntersecting) return;
-near.unobserve(entry.target);
-pending.push(entry.target);
-drain();
-}), { rootMargin: '100% 0px 100% 0px' });
-(document.fonts?.ready ?? Promise.resolve()).then(() => document.querySelectorAll('[data-8b-split]').forEach(element => near.observe(element)));
-kit.measure(() => document.querySelectorAll('[data-8b-split="lines"]').forEach(element => {
-if (sources.has(element) && widths.get(element) !== element.clientWidth) { pending.push(element); drain(); }
-}));
-})();
-(() => {
-if (!window.motionKit.live) return;
-const sheet = new CSSStyleSheet();
-sheet.replaceSync('[data-8b-off],[data-8b-off]::before,[data-8b-off]::after{animation-play-state:paused!important}');
-document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
-const watch = new IntersectionObserver(entries => entries.forEach(entry => entry.target.toggleAttribute('data-8b-off', !entry.isIntersecting)));
-const watched = new WeakSet();
-const scan = () => document.getAnimations().forEach(animation => {
+const near = new IntersectionObserver(entries => entries.forEach(entry => { if (!entry.isIntersecting) return; near.unobserve(entry.target); pending.push(entry.target); drain(); }), { rootMargin: '100% 0px' });
+document.fonts.ready.then(() => document.querySelectorAll('[data-8b-split]').forEach(element => near.observe(element)));
+measures.add(() => document.querySelectorAll('[data-8b-split="lines"]').forEach(element => { if (sources.has(element) && widths.get(element) !== element.clientWidth) { pending.push(element); drain(); } }));
+});
+
+if (live) guard('loops', () => {
+sheet('[data-8b-off],[data-8b-off]::before,[data-8b-off]::after{animation-play-state:paused!important}');
+const seen = new Set(), loops = new Map(), started = new Set();
+let looking = false;
+const watch = new IntersectionObserver(entries => {
+entries.forEach(entry => entry.isIntersecting ? seen.add(entry.target) : seen.delete(entry.target));
+loops.forEach((section, element) => element.toggleAttribute('data-8b-off', !seen.has(element) && !seen.has(section)));
+});
+const look = animations => animations.forEach(animation => {
 const element = animation.effect?.target;
-if (!element || watched.has(element) || animation.effect.getTiming().iterations !== Infinity || animation.timeline !== document.timeline) return;
-watched.add(element);
-watch.observe(element);
+if (!element || loops.has(element) || animation.timeline !== document.timeline || animation.effect.getTiming().iterations !== Infinity) return;
+const section = element.closest('[data-8b-section],section,header,footer') || element;
+loops.set(element, section); watch.observe(element); watch.observe(section);
 });
-scan();
-addEventListener('load', scan);
-document.addEventListener('animationstart', scan, true);
+look(document.getAnimations());
+addEventListener('load', () => look(document.getAnimations()));
+document.addEventListener('animationstart', event => {
+started.add(event.target);
+if (!looking) { looking = true; requestAnimationFrame(() => { looking = false; started.forEach(element => look(element.getAnimations({ subtree: true }))); started.clear(); }); }
+}, true);
+});
+
+document.querySelectorAll('[data-8b-bar~="hide"]').forEach(bar => guard('bar', () => {
+let after = 0, last = scrollY, travel = 0, frame = 0;
+measure(() => {
+const value = (bar.getAttribute('data-8b-bar-after') || '0px').trim();
+if (/h$/.test(value)) after = parseFloat(value) * bar.offsetHeight;
+else if (/px$|^\d/.test(value)) after = parseFloat(value);
+else { const element = document.querySelector(value); after = element ? box(element).y + element.offsetHeight - bar.offsetHeight : 0; }
+});
+const update = () => {
+frame = 0;
+const y = scrollY, dy = y - last;
+last = y;
+if (y <= after || document.querySelector(':popover-open')) { bar.removeAttribute('data-8b-hidden'); travel = 0; return; }
+if (Math.sign(dy) !== Math.sign(travel)) travel = 0;
+travel += dy;
+if (travel > 6) bar.setAttribute('data-8b-hidden', '');
+else if (travel < -6) bar.removeAttribute('data-8b-hidden');
+};
+addEventListener('scroll', () => { if (!frame) frame = requestAnimationFrame(update); }, { passive: true });
+bar.addEventListener('focusin', () => bar.removeAttribute('data-8b-hidden'));
+update();
+}));
+
+document.addEventListener('click', event => {
+const link = event.target.closest?.('a[href]');
+const open = link?.closest(':popover-open');
+if (open) open.hidePopover();
+});
+
+if (live) document.fonts.ready.then(() => requestAnimationFrame(() => requestAnimationFrame(settled))); else settled();
+});
 })();
-</script>
-<script data-8b-part="scene-script:opening">
-motionKit.scene('opening', () => {
-  const section = document.getElementById('opening');
-  const backdrop = section.querySelector('.op__backdrop');
-  const disc = section.querySelector('.op__disc');
-  motionKit.measure(() => {
-    const box = motionKit.box(backdrop), d = motionKit.box(disc);
-    const cx = d.x + d.w / 2 - box.x, cy = d.y + d.h / 2 - box.y;
-    const far = Math.hypot(Math.max(cx, box.w - cx), Math.max(cy, box.h - cy));
-    motionKit.set(section, { '--opening-cover': ((far + 8) / (d.w / 2)).toFixed(4) });
-  });
-});
-</script>
-<script data-8b-part="scene-script:wave">
-motionKit.scene('wave', () => {
-  const track = document.querySelector('#overheard .oh__track');
-  track.append(...[...track.children].map(item => {
-    const clone = item.cloneNode(true);
-    clone.setAttribute('aria-hidden', 'true');
-    clone.inert = true;
-    return clone;
-  }));
-});
-</script>
-<script data-8b-part="scene-script:deal">
-motionKit.scene('deal', () => {
-  const rows = [...document.querySelectorAll('#events .ev__list > li')];
-  motionKit.measure(() => {
-    const top = motionKit.box(rows[0]).y;
-    rows.forEach((row, i) => motionKit.set(row, { '--events-y': `${top - motionKit.box(row).y + i * 7}px` }));
-  });
-});
 </script>
 <!-- demo only: link to the template's page on 8b.com -->
 <div style="position:fixed;right:16px;bottom:16px;z-index:2147483647"><a class="m-btn" href="https://8b.com/templates/loud-kettle/" target="_blank" rel="noopener"><span class="m-btn__label">Free 8B template. Get it →</span></a></div>
