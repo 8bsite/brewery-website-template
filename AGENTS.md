@@ -14,16 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The motion parts `motion-gate` (head: sets `data-8b-live` on `<html>` only with scroll-driven animation support and no reduced motion), `motion-kit` and `motion`, and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
-- Selectors the scripts use:
-  - `section-script:nav`: `.nav__menu` `.menu__close`
-  - `section-script:opening`: `.op__screen--1`
-  - `section-script:flights`: `.fl__slots` `.fl__slot` `.fl__chip` `.fl__summary` `.fl__count` `.fl__save` `.fl__status` `.fl__name` `data-label-filled` `data-label-empty` `data-template` `data-empty` `data-full` `data-saved`
-  - `section-script:visit`: `.vi__form` `.vi__status` `data-invalid` `data-sent`
-  - `section-script:footer`: `.ft__club` `.ft__status` `data-invalid` `data-sent`
-  - `scene-script:opening`: `.op__backdrop` `.op__disc`
-  - `scene-script:wave`: `.oh__track`
-  - `scene-script:deal`: `.ev__list`
+- The parts `tokens`, `base`, `system`, `layers`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `pouring` is 7, `Overheard` is 9, `Loud Kettle` is 11.
 - The outlined display words (the first headline line, POURING, OVERHEARD, the footer wordmark) fill their letters with the page's dark ground to hide overlapping contours: keep them on the dark ground, or change the fill colour together with the background.
 - Each beer's colour comes from a CSS variable (--color-4 … --color-7 and --color-3), and each flight swatch takes a colour variable too, not always the same one as the beer's card: after a recolour, check that each card and its swatch still match.
@@ -36,8 +27,8 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md or `previe
 - Book a table buttons in the nav and the phone menu: now #visit; owner's target: your reservation or booking URL (or keep #visit if the form below is your booking).
 - Directions link in visit: now a Google Maps search for the invented address; owner's target: the Google Maps link of your real address.
 - Instagram and Facebook icons in the footer: now the networks' home pages; owner's target: your own profile URLs.
-- The form in `#visit` (fields `name`, `email`, `date`, `guests`, `notes`) sends nothing; `section-script:visit` handles its submit in the page (read it before you connect a service). Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it and the script.
-- The form in `#footer` (fields `email`) sends nothing; `section-script:footer` handles its submit in the page (read it before you connect a service). Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it and the script.
+- The form in `#visit` (fields `name`, `email`, `date`, `guests`, `notes`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
+- The form in `#footer` (fields `email`) sends nothing. Formspree: `action="https://formspree.io/f/<id>"` and `fetch` POST `new FormData(form)` first. Netlify: `data-netlify="true"` and a hidden `form-name`. Or delete it.
 - The name Loud Kettle (any letter case); the favicon letter and colours in `<link rel="icon">`.
 - Photos (24, Unsplash: opening 6, no-shortcuts 4, on-tap 5, brew-day 5, taproom 3, visit 1): `src`, no `srcset`/`sizes`, `width`/`height` to the ratio, `alt`, CREDITS.md.
 - `<title>`, meta description, og tags.
