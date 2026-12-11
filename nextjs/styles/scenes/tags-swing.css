@@ -1,0 +1,35 @@
+/* scene:tags-swing: from the HTML version's <style data-8b-part="scene:tags-swing"> block */
+@layer template.scenes {
+[data-8b-live] { --ease-a21692: linear(0, 0.1302, 0.2509, 0.3626, 0.4654, 0.5598, 0.646, 0.7243, 0.7952, 0.8589, 0.9156, 0.9658, 1.0098, 1.0478, 1.0803, 1.1074, 1.1296, 1.1471, 1.1603, 1.1695, 1.175, 1.1771, 1.1762, 1.1725, 1.1664, 1.1582, 1.1482, 1.1368, 1.1242, 1.1108, 1.0969, 1.0828, 1.0688, 1.0553, 1.0425, 1.0309, 1.0206, 1.0121, 1.0056, 1.0014, 1); }
+[data-8b-live] #no-shortcuts { view-timeline: --no-shortcuts-t1 block; view-timeline-inset: 0; }
+[data-8b-live] #no-shortcuts .ns__list { view-timeline: --no-shortcuts-t2 block; view-timeline-inset: 0; }
+[data-8b-live] #no-shortcuts .ns__float--1, [data-8b-live] #no-shortcuts .ns__float--2, [data-8b-live] #no-shortcuts .ns__float--3, [data-8b-live] #no-shortcuts .ns__float--4 { animation-timeline: --no-shortcuts-t1; animation-range: cover 0% cover 85vh; animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); }
+[data-8b-live] #no-shortcuts .ns__float--1 { animation-name: no-shortcuts-figure-ns-float-translate; animation-fill-mode: both; transform: none; }
+[data-8b-live] #no-shortcuts .ns__float--2, [data-8b-live] #no-shortcuts .ns__float--3 { animation-name: no-shortcuts-figure-ns-float-translate-2; animation-fill-mode: both; transform: none; }
+[data-8b-live] #no-shortcuts .ns__float--4 { animation-name: no-shortcuts-figure-ns-float-translate; animation-fill-mode: both; transform: none; }
+[data-8b-live] #no-shortcuts .ns__list > li { animation-timeline: --no-shortcuts-t2; animation-range: cover calc(12vh - 13.3805vh * var(--i) + 18.5841% * var(--i)) cover calc(44.2478% + 18.5841% * var(--i) - 19.8584vh - 13.3805vh * var(--i)); animation-timing-function: var(--ease-a21692); animation-fill-mode: both; transform: none; }
+@keyframes no-shortcuts-figure-ns-float-translate { 0% { translate: 0px 160px; } 100% { translate: 0px 0px; } }
+@keyframes no-shortcuts-figure-ns-float-translate-2 { 0% { translate: 0px 380px; } 100% { translate: 0px 0px; } }
+@keyframes no-shortcuts-li-ns-card-rotate-d { 0% { rotate: var(--no-shortcuts-li-ns-card-rotate-from, -22deg); } 100% { rotate: var(--no-shortcuts-li-ns-card-rotate-to, -2deg); } }
+@keyframes no-shortcuts-li-ns-card-rotate-m { 0% { rotate: var(--no-shortcuts-li-ns-card-rotate-from-m, -13deg); } 100% { rotate: var(--no-shortcuts-li-ns-card-rotate-to, -2deg); } }
+@keyframes no-shortcuts-li-ns-card-translate-d { 0% { translate: -70px -70px; } 100% { translate: -70px 0px; } }
+@keyframes no-shortcuts-li-ns-card-translate-m { 0% { translate: -10px -70px; } 100% { translate: -10px 0px; } }
+@keyframes no-shortcuts-li-ns-card-translate-2-d { 0% { translate: 64px -106px; } 100% { translate: 64px 0px; } }
+@keyframes no-shortcuts-li-ns-card-translate-2-m { 0% { translate: 10px -106px; } 100% { translate: 10px 0px; } }
+@keyframes no-shortcuts-li-ns-card-translate-3-d { 0% { translate: -46px -142px; } 100% { translate: -46px 0px; } }
+@keyframes no-shortcuts-li-ns-card-translate-3-m { 0% { translate: -10px -142px; } 100% { translate: -10px 0px; } }
+@keyframes no-shortcuts-li-ns-card-translate-4-d { 0% { translate: 80px -178px; } 100% { translate: 80px 0px; } }
+@keyframes no-shortcuts-li-ns-card-translate-4-m { 0% { translate: 10px -178px; } 100% { translate: 10px 0px; } }
+@media (min-width: 761px) {
+  [data-8b-live] #no-shortcuts .ns__list > li:nth-of-type(1) { animation-name: no-shortcuts-li-ns-card-rotate-d, no-shortcuts-li-ns-card-translate-d; }
+  [data-8b-live] #no-shortcuts .ns__list > li:nth-of-type(2) { animation-name: no-shortcuts-li-ns-card-rotate-d, no-shortcuts-li-ns-card-translate-2-d; }
+  [data-8b-live] #no-shortcuts .ns__list > li:nth-of-type(3) { animation-name: no-shortcuts-li-ns-card-rotate-d, no-shortcuts-li-ns-card-translate-3-d; }
+  [data-8b-live] #no-shortcuts .ns__list > li:nth-of-type(4) { animation-name: no-shortcuts-li-ns-card-rotate-d, no-shortcuts-li-ns-card-translate-4-d; }
+}
+@media (max-width: 760px) {
+  [data-8b-live] #no-shortcuts .ns__list > li:nth-of-type(1) { animation-name: no-shortcuts-li-ns-card-rotate-m, no-shortcuts-li-ns-card-translate-m; }
+  [data-8b-live] #no-shortcuts .ns__list > li:nth-of-type(2) { animation-name: no-shortcuts-li-ns-card-rotate-m, no-shortcuts-li-ns-card-translate-2-m; }
+  [data-8b-live] #no-shortcuts .ns__list > li:nth-of-type(3) { animation-name: no-shortcuts-li-ns-card-rotate-m, no-shortcuts-li-ns-card-translate-3-m; }
+  [data-8b-live] #no-shortcuts .ns__list > li:nth-of-type(4) { animation-name: no-shortcuts-li-ns-card-rotate-m, no-shortcuts-li-ns-card-translate-4-m; }
+}
+}

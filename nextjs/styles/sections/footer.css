@@ -1,0 +1,18 @@
+/* section:footer: from the HTML version's <style data-8b-part="section:footer"> block */
+@layer template.sections {
+#footer { padding: 72px var(--space-1) 28px; border-top: 1px dashed color-mix(in srgb, var(--color-2) 30%, transparent); }
+#footer .ft__word { display: block; margin-bottom: 40px; font-size: min(28vw, calc((100vw - 2 * var(--space-1)) / (var(--len) * .36))); line-height: .86; text-align: center; }
+#footer .ft__grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) auto; gap: 14px; }
+#footer .ft__cell { padding: 26px; border: 1px dashed color-mix(in srgb, var(--color-2) 35%, transparent); border-radius: var(--radius-1); }
+#footer .ft__links ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 24px; }
+#footer .ft__links li { justify-self: start; }
+#footer .ft__note { margin-top: 10px; color: var(--color-8); }
+#footer .ft__field { display: flex; gap: 10px; margin-top: 18px; }
+#footer .ft__status { min-height: 1.3em; margin-top: 10px; }
+#footer .ft__social { display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+#footer .ft__base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; margin-top: 28px; color: var(--color-8); }
+@media (max-width: 860px) {
+  #footer .ft__grid { grid-template-columns: minmax(0, 1fr); }
+  #footer .ft__social { flex-direction: row; justify-content: flex-start; }
+}
+}

@@ -1,0 +1,19 @@
+/* motion: from the HTML version's <style data-8b-part="motion"> block */
+@layer template.scenes {
+[data-8b-live] { --ease-power3-out: linear(0, 0.0963, 0.1855, 0.2679, 0.3439, 0.4138, 0.478, 0.5367, 0.5904, 0.6392, 0.6836, 0.7237, 0.7599, 0.7924, 0.8215, 0.8474, 0.8704, 0.8907, 0.9085, 0.924, 0.9375, 0.9491, 0.959, 0.9674, 0.9744, 0.9802, 0.985, 0.9888, 0.9919, 0.9943, 0.9961, 0.9974, 0.9984, 0.9991, 0.9995, 0.9998, 0.9999, 1, 1, 1, 1); }
+[data-8b-live] [data-8b-motion~="rise"] .line { animation-name: motion-rise-line-translate, motion-rise-line-opacity; animation-duration: 0.8s; animation-delay: calc(0s + 0.09s * var(--i)); animation-timing-function: var(--ease-power3-out), cubic-bezier(0.25, 1, 0.5, 1); animation-fill-mode: both; animation-play-state: paused; transform: none; }
+[data-8b-live] [data-8b-motion~="rise"].is-in .line { animation-play-state: running; }
+@keyframes motion-rise-line-translate { 0% { translate: 0px 70%; } 100% { translate: 0px 0px; } }
+@keyframes motion-rise-line-opacity { 0% { opacity: 0; } 100% { opacity: 1; } }
+[data-8b-live] [data-8b-motion~="hang"] { --motion-hang-angle: -13deg; transform-origin: 50% 0%; animation: motion-hang 1.5s linear(0, 0.099, 0.2172, 0.3471, 0.4817, 0.615, 0.742, 0.8589, 0.9626, 1.0513, 1.1239, 1.1802, 1.2204, 1.2457, 1.2575, 1.2573, 1.2472, 1.2291, 1.205, 1.1767, 1.1461, 1.1146, 1.0837, 1.0545, 1.0278, 1.0043, 0.9843, 0.9682, 0.9558, 0.9471, 0.9419, 0.9397, 0.9403, 0.943, 0.9476, 0.9534, 0.9602, 0.9674, 0.9747, 0.9819, 0.9886, 0.9947, 1, 1.0045, 1.0081, 1.0108, 1.0126, 1.0137, 1.0141, 1.0138, 1.0131, 1.012, 1.0106, 1.009, 1.0073, 1.0056, 1.0039, 1.0024, 1.001, 0.9998, 0.9988, 0.998, 0.9974, 0.997, 0.9968, 0.9967, 0.9968, 0.997, 0.9973, 0.9976, 0.998, 0.9984, 0.9988, 0.9992, 0.9995, 0.9998, 1.0001, 1.0003, 1.0005, 1.0006, 1) calc(0.12s * var(--i, 0)) both paused; }
+[data-8b-live] [data-8b-motion~="hang"]:nth-child(even) { --motion-hang-angle: 13deg; }
+@media (max-width: 759.98px) {
+  [data-8b-live] [data-8b-motion~="hang"] { --motion-hang-angle: -6deg; }
+  [data-8b-live] [data-8b-motion~="hang"]:nth-child(even) { --motion-hang-angle: 6deg; }
+}
+[data-8b-live] [data-8b-motion~="hang"].is-in { animation-play-state: running; }
+@keyframes motion-hang { 0% { rotate: var(--motion-hang-angle); translate: 0 -26px; } 100% { rotate: 0deg; translate: 0 0; } }
+[data-8b-live] [data-8b-motion~="pour"] { animation: motion-pour 0.5s cubic-bezier(0.45, 0, 0.55, 1) both paused; }
+[data-8b-live] [data-8b-motion~="pour"].is-in { animation-play-state: running; }
+@keyframes motion-pour { 0% { clip-path: inset(100% 0% 0% 0%); } 100% { clip-path: inset(0% 0% 0% 0%); } }
+}

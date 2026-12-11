@@ -1,0 +1,20 @@
+/* section:taproom: from the HTML version's <style data-8b-part="section:taproom"> block */
+@layer template.sections {
+#taproom { max-width: 1280px; margin: 0 auto; padding: var(--space-2) var(--space-1); overflow-x: clip; }
+#taproom .tr__head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: end; gap: 48px; margin-bottom: 56px; }
+#taproom .tr__lede { font-size: clamp(20px, 2vw, 28px); }
+#taproom .tr__photos { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 3fr); gap: 16px; }
+#taproom .tr__main { grid-row: span 2; }
+#taproom .tr__main img { width: 100%; height: 100%; min-height: 420px; border-radius: var(--radius-1); object-fit: cover; }
+#taproom .tr__side img { width: 100%; aspect-ratio: 4 / 5; border-radius: 999px; object-fit: cover; }
+#taproom .tr__side--2 img { object-position: 30% 50%; }
+#taproom .tr__facts { position: relative; grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin: -96px 4% 0; }
+#taproom .tr__body { margin-top: -6px; padding: 26px 24px 28px; }
+@media (max-width: 860px) {
+  #taproom .tr__head { grid-template-columns: minmax(0, 1fr); gap: 20px; margin-bottom: 36px; }
+  #taproom .tr__photos { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  #taproom .tr__main { grid-column: 1 / -1; grid-row: auto; }
+  #taproom .tr__main img { min-height: 0; aspect-ratio: 4 / 3; }
+  #taproom .tr__facts { grid-template-columns: minmax(0, 1fr); margin: 12px 0 0; gap: 16px; }
+}
+}

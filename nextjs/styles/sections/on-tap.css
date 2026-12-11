@@ -1,0 +1,40 @@
+/* section:on-tap: from the HTML version's <style data-8b-part="section:on-tap"> block */
+@layer template.sections {
+#on-tap { padding: var(--space-2) var(--space-1); overflow: clip; }
+#on-tap .tap__title { display: flex; flex-direction: column; align-items: center; margin-bottom: 48px; text-align: center; }
+#on-tap .tap__big { display: block; font-size: min(34vw, calc((100vw - 2 * var(--space-1)) / (var(--len) * .405))); line-height: .84; }
+#on-tap .tap__stairs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; align-items: start; }
+#on-tap .tap__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 18px 20px;
+  border: 1px dashed color-mix(in srgb, var(--color-2) 40%, transparent);
+  border-radius: var(--radius-1);
+  isolation: isolate;
+}
+#on-tap .tap__card:nth-child(2) { margin-top: 48px; }
+#on-tap .tap__card:nth-child(3) { margin-top: 96px; }
+#on-tap .tap__card:nth-child(4) { margin-top: 144px; }
+#on-tap .tap__card:nth-child(5) { margin-top: 192px; }
+#on-tap .tap__card--1 { --tap-c: var(--color-5); color: var(--color-1); }
+#on-tap .tap__card--2 { --tap-c: var(--color-4); color: var(--color-1); }
+#on-tap .tap__card--3 { --tap-c: var(--color-6); color: var(--color-2); }
+#on-tap .tap__card--4 { --tap-c: var(--color-7); color: var(--color-1); }
+#on-tap .tap__card--5 { --tap-c: var(--color-3); color: var(--color-2); }
+#on-tap .tap__fill { position: absolute; inset: -1px; z-index: -1; border-radius: inherit; background: var(--tap-c); clip-path: inset(0 0 0 0); }
+#on-tap .tap__name { font-size: clamp(24px, 2.3vw, 32px); text-align: center; }
+#on-tap .tap__style { margin-top: 8px; text-align: center; }
+#on-tap .tap__photo { width: 76%; aspect-ratio: 1 / 1.45; margin: 20px auto; border-radius: 999px; object-fit: cover; }
+#on-tap .tap__note { font-size: 15px; line-height: 1.45; text-align: center; }
+#on-tap .tap__price { display: flex; justify-content: space-between; gap: 8px; margin-top: 18px; padding-top: 14px; border-top: 1px dashed currentColor; }
+@media (max-width: 899px) {
+  #on-tap .tap__stairs { grid-template-columns: minmax(0, 1fr); gap: 14px; max-width: 520px; margin: 0 auto; }
+  #on-tap .tap__card:nth-child(n) { margin-top: 0; }
+  #on-tap .tap__card { display: grid; grid-template-columns: 38% minmax(0, 1fr); column-gap: 18px; align-items: center; padding: 18px; }
+  #on-tap .tap__photo { grid-column: 1; grid-row: 1 / span 4; width: 100%; margin: 0; }
+  #on-tap .tap__name, #on-tap .tap__style, #on-tap .tap__note { grid-column: 2; text-align: left; }
+  #on-tap .tap__note { margin-top: 10px; }
+  #on-tap .tap__price { grid-column: 2; }
+}
+}

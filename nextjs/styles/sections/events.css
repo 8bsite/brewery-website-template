@@ -1,0 +1,19 @@
+/* section:events: from the HTML version's <style data-8b-part="section:events"> block */
+@layer template.sections {
+#events { max-width: 1280px; margin: 0 auto; padding: var(--space-2) var(--space-1); }
+#events .ev__title { margin-bottom: 48px; font-size: clamp(44px, 6.4vw, 92px); line-height: .9; }
+#events .ev__list { display: grid; gap: 14px; }
+#events .ev__row { display: grid; grid-template-columns: 150px minmax(0, 1fr) 150px; }
+#events .ev__date { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 22px 12px; border-radius: var(--radius-1) 0 0 var(--radius-1); background: var(--color-2); color: var(--color-1); text-align: center; }
+#events .ev__day { font-size: 30px; }
+#events .ev__main { padding: 24px 28px; }
+#events .ev__main .m-text { max-width: 46em; margin-top: 8px; color: var(--color-8); }
+#events .ev__price { display: flex; align-items: center; justify-content: center; padding: 16px; border-left: 1px dashed color-mix(in srgb, var(--color-2) 40%, transparent); text-align: center; }
+@media (max-width: 760px) {
+  #events .ev__row { grid-template-columns: 92px minmax(0, 1fr); }
+  #events .ev__date { grid-row: span 2; padding: 16px 8px; }
+  #events .ev__day { font-size: 24px; }
+  #events .ev__main { padding: 18px 18px 8px; }
+  #events .ev__price { justify-content: flex-start; padding: 10px 18px 16px; border-left: 0; text-align: left; }
+}
+}

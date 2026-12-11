@@ -1,0 +1,60 @@
+/* section:flights: from the HTML version's <style data-8b-part="section:flights"> block */
+@layer template.sections {
+#flights { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); align-items: center; gap: 64px; max-width: 1280px; margin: 0 auto; padding: var(--space-2) var(--space-1); }
+#flights .fl__title { font-size: clamp(44px, 6.4vw, 92px); line-height: .9; }
+#flights .fl__lede { max-width: 34em; margin: 24px 0 32px; color: var(--color-8); }
+#flights .fl__chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+#flights .fl__chip {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  column-gap: 14px;
+  row-gap: 4px;
+  align-items: center;
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid color-mix(in srgb, var(--color-2) 40%, transparent);
+  border-radius: var(--radius-1);
+  background: var(--color-1);
+  color: var(--color-2);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color .3s;
+}
+#flights .fl__swatch { grid-row: span 2; width: 34px; height: 34px; border: 1px solid color-mix(in srgb, var(--color-2) 45%, transparent); border-radius: 50%; background: var(--fl-c); }
+#flights .fl__name { font-size: 21px; }
+#flights .fl__meta { color: var(--color-8); }
+@media (hover: hover) { #flights .fl__chip:hover { background: var(--color-3); } }
+#flights .fl__panel { display: grid; justify-items: center; align-content: center; gap: 20px; aspect-ratio: 1; padding: 12%; border-radius: 50%; background: var(--color-3); text-align: center; }
+#flights .fl__slots { display: flex; gap: 14px; }
+#flights .fl__slot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border: 1.5px dashed color-mix(in srgb, var(--color-2) 60%, transparent);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-8);
+  cursor: pointer;
+  overflow: hidden;
+  isolation: isolate;
+}
+#flights .fl__slot::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--fl-c, transparent); transform: scaleY(0); transform-origin: 50% 100%; transition: transform .5s cubic-bezier(.3, .7, .2, 1); }
+#flights .fl__slot[data-filled] { border-style: solid; }
+#flights .fl__slot[data-filled]::before { transform: scaleY(1); }
+#flights .fl__slot[data-filled] span { visibility: hidden; }
+#flights .fl__summary { min-height: 3em; max-width: 22em; }
+#flights .fl__count { color: var(--color-8); }
+#flights .fl__status { min-height: 1.5em; max-width: 22em; font-size: 15px; }
+@media (max-width: 900px) {
+  #flights { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  #flights .fl__panel { width: min(100%, 440px); justify-self: center; padding: 14% 9%; gap: 14px; }
+  #flights .fl__slots { gap: 10px; }
+  #flights .fl__slot { width: 56px; height: 56px; }
+}
+@media (max-width: 520px) {
+  #flights .fl__chips { grid-template-columns: minmax(0, 1fr); }
+  #flights .fl__panel { aspect-ratio: auto; border-radius: 40px; padding: 36px 20px; }
+}
+}

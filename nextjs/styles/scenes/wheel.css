@@ -1,0 +1,52 @@
+/* scene:wheel: from the HTML version's <style data-8b-part="scene:wheel"> block */
+@layer template.scenes {
+@media (prefers-reduced-motion: no-preference) {
+  [data-8b-live] #brew-day { --bd-r: 1150px; --bd-step: 22deg; --bd-w: 360px; --bd-top: 36svh; height: calc(100svh + 4 * 80svh); padding: 0; }
+  [data-8b-live] #brew-day .bd__photo { width: min(180px, 22svh); height: min(180px, 22svh); }
+  [data-8b-live] #brew-day .bd__text { font-size: 16px; }
+  [data-8b-live] #brew-day .bd__stage { position: sticky; top: 0; height: 100svh; overflow: clip; padding-top: 92px; }
+  [data-8b-live] #brew-day .bd__title { width: min(780px, 88vw); margin: 0 auto; }
+  [data-8b-live] #brew-day .bd__rim { display: block; position: absolute; left: calc(50% - var(--bd-r)); top: var(--bd-top); width: calc(var(--bd-r) * 2); aspect-ratio: 1; border: 2px dashed color-mix(in srgb, var(--color-2) 40%, transparent); border-radius: 50%; }
+  [data-8b-live] #brew-day .bd__wheel { display: block; position: absolute; left: 50%; top: calc(var(--bd-top) + var(--bd-r)); width: 0; height: 0; max-width: none; margin: 0; }
+  [data-8b-live] #brew-day .bd__station { position: absolute; left: calc(var(--bd-w) / -2); top: calc(var(--bd-r) * -1 - 64px); width: var(--bd-w); transform-origin: 50% calc(var(--bd-r) + 64px); }
+  [data-8b-live] #brew-day .bd__num { background: var(--color-1); padding: 0 14px; line-height: 1; }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 760px) {
+  [data-8b-live] #brew-day { --bd-r: 600px; --bd-step: 48deg; --bd-w: 300px; --bd-top: 34svh; }
+  [data-8b-live] #brew-day .bd__stage { padding-top: 84px; }
+  [data-8b-live] #brew-day .bd__photo { width: min(160px, 19svh); height: min(160px, 19svh); }
+}
+}
+@layer template.scenes {
+[data-8b-live] #brew-day { --brew-day-ease: linear(0, 0, 0.00002, 0.00006, 0.00015, 0.00029, 0.0005, 0.00079, 0.00119, 0.00169, 0.00231, 0.00308, 0.004, 0.00509, 0.00635, 0.00781, 0.00948, 0.01137, 0.0135, 0.01588, 0.01852, 0.02144, 0.02465, 0.02816, 0.032, 0.03617, 0.04069, 0.04556, 0.05081, 0.05646, 0.0625, 0.06896, 0.07585, 0.08319, 0.09098, 0.09925, 0.108, 0.11725, 0.12702, 0.13731, 0.14815, 0.15954, 0.1715, 0.18404, 0.19719, 0.21094, 0.22531, 0.24033, 0.256, 0.27234, 0.28935, 0.30706, 0.32548, 0.34462, 0.3645, 0.38513, 0.40652, 0.42869, 0.45165, 0.47541, 0.5, 0.52459, 0.54835, 0.57131, 0.59348, 0.61487, 0.6355, 0.65538, 0.67452, 0.69294, 0.71065, 0.72766, 0.744, 0.75967, 0.77469, 0.78906, 0.80281, 0.81596, 0.8285, 0.84046, 0.85185, 0.86269, 0.87298, 0.88275, 0.892, 0.90075, 0.90902, 0.91681, 0.92415, 0.93104, 0.9375, 0.94354, 0.94919, 0.95444, 0.95931, 0.96383, 0.968, 0.97184, 0.97535, 0.97856, 0.98148, 0.98412, 0.9865, 0.98863, 0.99052, 0.99219, 0.99365, 0.99491, 0.996, 0.99692, 0.99769, 0.99831, 0.99881, 0.99921, 0.9995, 0.99971, 0.99985, 0.99994, 0.99998, 1, 1); }
+[data-8b-live] #brew-day { view-timeline: --brew-day-t1 block; view-timeline-inset: 0; }
+[data-8b-live] #brew-day .bd__rim, [data-8b-live] #brew-day .bd__wheel > li { animation-timeline: --brew-day-t1; animation-range: cover calc(4.918% + 90.1639vh) cover calc(95.082% - 90.1639vh); animation-fill-mode: both; transform: none; }
+@keyframes brew-day-div-bd-rim-rotate-d { 0% { rotate: 0deg; } 18.1818% { rotate: -22deg; } 27.2727% { rotate: -22deg; } 45.4545% { rotate: -44deg; } 54.5455% { rotate: -44deg; } 72.7273% { rotate: -66deg; } 81.8182% { rotate: -66deg; } 100% { rotate: -88deg; } }
+@keyframes brew-day-div-bd-rim-rotate-m { 0% { rotate: 0deg; } 18.1818% { rotate: -48deg; } 27.2727% { rotate: -48deg; } 45.4545% { rotate: -96deg; } 54.5455% { rotate: -96deg; } 72.7273% { rotate: -144deg; } 81.8182% { rotate: -144deg; } 100% { rotate: -192deg; } }
+@keyframes brew-day-li-bd-station-rotate-2-d { 0% { rotate: 22deg; } 18.1818% { rotate: 0deg; } 27.2727% { rotate: 0deg; } 45.4545% { rotate: -22deg; } 54.5455% { rotate: -22deg; } 72.7273% { rotate: -44deg; } 81.8182% { rotate: -44deg; } 100% { rotate: -66deg; } }
+@keyframes brew-day-li-bd-station-rotate-2-m { 0% { rotate: 48deg; } 18.1818% { rotate: 0deg; } 27.2727% { rotate: 0deg; } 45.4545% { rotate: -48deg; } 54.5455% { rotate: -48deg; } 72.7273% { rotate: -96deg; } 81.8182% { rotate: -96deg; } 100% { rotate: -144deg; } }
+@keyframes brew-day-li-bd-station-rotate-3-d { 0% { rotate: 44deg; } 18.1818% { rotate: 22deg; } 27.2727% { rotate: 22deg; } 45.4545% { rotate: 0deg; } 54.5455% { rotate: 0deg; } 72.7273% { rotate: -22deg; } 81.8182% { rotate: -22deg; } 100% { rotate: -44deg; } }
+@keyframes brew-day-li-bd-station-rotate-3-m { 0% { rotate: 96deg; } 18.1818% { rotate: 48deg; } 27.2727% { rotate: 48deg; } 45.4545% { rotate: 0deg; } 54.5455% { rotate: 0deg; } 72.7273% { rotate: -48deg; } 81.8182% { rotate: -48deg; } 100% { rotate: -96deg; } }
+@keyframes brew-day-li-bd-station-rotate-4-d { 0% { rotate: 66deg; } 18.1818% { rotate: 44deg; } 27.2727% { rotate: 44deg; } 45.4545% { rotate: 22deg; } 54.5455% { rotate: 22deg; } 72.7273% { rotate: 0deg; } 81.8182% { rotate: 0deg; } 100% { rotate: -22deg; } }
+@keyframes brew-day-li-bd-station-rotate-4-m { 0% { rotate: 144deg; } 18.1818% { rotate: 96deg; } 27.2727% { rotate: 96deg; } 45.4545% { rotate: 48deg; } 54.5455% { rotate: 48deg; } 72.7273% { rotate: 0deg; } 81.8182% { rotate: 0deg; } 100% { rotate: -48deg; } }
+@keyframes brew-day-li-bd-station-rotate-5-d { 0% { rotate: 88deg; } 18.1818% { rotate: 66deg; } 27.2727% { rotate: 66deg; } 45.4545% { rotate: 44deg; } 54.5455% { rotate: 44deg; } 72.7273% { rotate: 22deg; } 81.8182% { rotate: 22deg; } 100% { rotate: 0deg; } }
+@keyframes brew-day-li-bd-station-rotate-5-m { 0% { rotate: 192deg; } 18.1818% { rotate: 144deg; } 27.2727% { rotate: 144deg; } 45.4545% { rotate: 96deg; } 54.5455% { rotate: 96deg; } 72.7273% { rotate: 48deg; } 81.8182% { rotate: 48deg; } 100% { rotate: 0deg; } }
+@media (min-width: 761px) {
+  [data-8b-live] #brew-day .bd__rim { animation-name: brew-day-div-bd-rim-rotate-d; animation-timing-function: var(--brew-day-ease); }
+  [data-8b-live] #brew-day .bd__wheel > li { animation-timing-function: var(--brew-day-ease); }
+  [data-8b-live] #brew-day .bd__wheel > li:nth-of-type(1) { animation-name: brew-day-div-bd-rim-rotate-d; }
+  [data-8b-live] #brew-day .bd__wheel > li:nth-of-type(2) { animation-name: brew-day-li-bd-station-rotate-2-d; }
+  [data-8b-live] #brew-day .bd__wheel > li:nth-of-type(3) { animation-name: brew-day-li-bd-station-rotate-3-d; }
+  [data-8b-live] #brew-day .bd__wheel > li:nth-of-type(4) { animation-name: brew-day-li-bd-station-rotate-4-d; }
+  [data-8b-live] #brew-day .bd__wheel > li:nth-of-type(5) { animation-name: brew-day-li-bd-station-rotate-5-d; }
+}
+@media (max-width: 760px) {
+  [data-8b-live] #brew-day .bd__rim { animation-name: brew-day-div-bd-rim-rotate-m; animation-timing-function: var(--brew-day-ease); }
+  [data-8b-live] #brew-day .bd__wheel > li { animation-timing-function: var(--brew-day-ease); }
+  [data-8b-live] #brew-day .bd__wheel > li:nth-of-type(1) { animation-name: brew-day-div-bd-rim-rotate-m; }
+  [data-8b-live] #brew-day .bd__wheel > li:nth-of-type(2) { animation-name: brew-day-li-bd-station-rotate-2-m; }
+  [data-8b-live] #brew-day .bd__wheel > li:nth-of-type(3) { animation-name: brew-day-li-bd-station-rotate-3-m; }
+  [data-8b-live] #brew-day .bd__wheel > li:nth-of-type(4) { animation-name: brew-day-li-bd-station-rotate-4-m; }
+  [data-8b-live] #brew-day .bd__wheel > li:nth-of-type(5) { animation-name: brew-day-li-bd-station-rotate-5-m; }
+}
+}

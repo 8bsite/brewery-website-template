@@ -65,7 +65,7 @@ No agent? Click **[Use this template](https://github.com/new?template_name=brewe
 No. Six beer buttons fill four round slots, and the Save button switches on once all four are full. Pressing it only writes a line on the page that lists the four beers for the guest to show at the bar; nothing is stored, sent or paid for. The six buttons are a separate list from the five tap cards, so edit both.
 
 **Do the booking form and the newsletter signup send anything?**  
-No. Both validate their fields and print a thank-you or error line; nothing is sent. Route them to Formspree or Netlify Forms; or else the form and its script can be removed, keeping the email link. The thank-you line promises a call within a day, but the booking form has no phone field: add one or soften the promise. Forms come up in [the pre-launch questions for vibe coders](https://8b.com/templates/vibe-coding/) too.
+No. Both validate their fields and print a thank-you or error line; nothing is sent. Route them to Formspree or Netlify Forms; or else the form and its script can be removed, keeping the email link. The thank-you line promises a call within a day, but the booking form has no phone field: add one or soften the promise. Forms come up too in the pre-launch questions for vibe coders, on the page for [templates for vibe coding](https://8b.com/templates/vibe-coding/).
 
 **Does this version need GSAP, Lenis or another library?**  
 No. The scrolling effects come from scroll-driven CSS animations, with one short inline kit that measures the page and smooths the wheel. Guests see no difference, yet the download is under half: about 30 KB gzipped in one file against 77 KB. An agent must not break the gate script, the kit, the section ids, the two attributes named data-8b-section and data-8b-motion, or any class named in AGENTS.md.
@@ -78,6 +78,15 @@ Choose this base when the brewery sells a place as much as a product: taps, hous
 
 - Replace what is marked `data-8b-placeholder` (social preview image, favicon, map, phone, email, form, social) and the invented demo facts; [AGENTS.md](AGENTS.md) lists them.
 - The form sends nothing yet: connect it to Formspree or Netlify Forms, or remove it.
+
+## Next.js version
+
+The same page as a Next.js 16 project (React 19, TypeScript, Tailwind CSS v4 set up, static export) is in [`nextjs/`](nextjs/), with its own README.md and AGENTS.md:
+
+```bash
+npx degit 8bsite/brewery-website-template/nextjs my-site
+cd my-site && npm install && npm run dev
+```
 
 ## Tech
 

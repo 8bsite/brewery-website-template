@@ -1,0 +1,15 @@
+/* scene:deal: from the HTML version's <style data-8b-part="scene:deal"> block */
+@layer template.scenes {
+[data-8b-live] #events .ev__list > li { z-index: calc(var(--n) - var(--i)); position: relative; }
+[data-8b-live] #events .ev__list { view-timeline: --events-t1 block; view-timeline-inset: 0; }
+[data-8b-live] #events .ev__list > li:is(:nth-of-type(2), :nth-of-type(3), :nth-of-type(4), :nth-of-type(5)) { animation-timeline: --events-t1; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; transform: none; }
+[data-8b-live] #events .ev__list > li:nth-of-type(2) { animation-range: cover 18vh cover calc(40% - 14vh); }
+[data-8b-live] #events .ev__list > li:nth-of-type(3) { animation-range: cover calc(20% + 2vh) cover calc(60% - 30vh); }
+[data-8b-live] #events .ev__list > li:nth-of-type(4) { animation-range: cover calc(40% - 14vh) cover calc(80% - 46vh); }
+[data-8b-live] #events .ev__list > li:nth-of-type(5) { animation-range: cover calc(60% - 30vh) cover calc(100% - 62vh); }
+@keyframes events-li-ev-row-translate { 0% { translate: 0px var(--events-y, 0px); } 100% { translate: 0px 0px; } }
+@keyframes events-li-ev-row-rotate { 0% { rotate: 2.4deg; } 100% { rotate: 0deg; } }
+@keyframes events-li-ev-row-rotate-2 { 0% { rotate: -1.8deg; } 100% { rotate: 0deg; } }
+[data-8b-live] #events .ev__list > li:nth-of-type(even) { animation-name: events-li-ev-row-translate, events-li-ev-row-rotate; }
+[data-8b-live] #events .ev__list > li:nth-of-type(odd):not(:first-of-type) { animation-name: events-li-ev-row-translate, events-li-ev-row-rotate-2; }
+}

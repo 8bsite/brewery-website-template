@@ -1,0 +1,17 @@
+/* section:brew-day: from the HTML version's <style data-8b-part="section:brew-day"> block */
+@layer template.sections {
+#brew-day { position: relative; padding: var(--space-2) var(--space-1); }
+#brew-day .bd__title { display: block; width: min(860px, 100%); margin: 0 auto 48px; }
+#brew-day .bd__arc { display: block; width: 100%; height: auto; overflow: visible; }
+#brew-day .bd__arc text { fill: currentColor; font-size: 112px; }
+#brew-day .bd__rim { display: none; }
+#brew-day .bd__wheel { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; max-width: 1280px; margin: 0 auto; }
+#brew-day .bd__station { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
+#brew-day .bd__num { font-size: clamp(72px, 7vw, 104px); }
+#brew-day .bd__tag { width: 100%; padding-inline: 36px; font-size: 21px; }
+#brew-day .bd__text { font-size: 15px; line-height: 1.45; color: var(--color-8); }
+#brew-day .bd__photo { width: 128px; height: 128px; border-radius: 50%; object-fit: cover; }
+@media (max-width: 900px) {
+  #brew-day .bd__wheel { grid-template-columns: minmax(0, 1fr); gap: 56px; max-width: 420px; }
+}
+}

@@ -1,0 +1,15 @@
+/* scene:wave: from the HTML version's <style data-8b-part="scene:wave"> block */
+@layer template.scenes {
+@property --overheard-p { syntax: '<number>'; inherits: true; initial-value: 0; }
+[data-8b-live] #overheard .oh__title { view-timeline: --overheard-title block; animation: overheard-wave linear both; animation-timeline: --overheard-title; animation-range: cover 0% cover 78vh; --overheard-amp: tan(atan2(min(4vw, 52px), 1px)); }
+[data-8b-live] #overheard .oh__title .c { display: inline-block; --overheard-a: calc(var(--overheard-amp) * pow(max(0, 1 - var(--overheard-p)), 1.3)); --overheard-ph: calc(var(--i) * 0.8 - var(--overheard-p) * 10); translate: 0 calc(var(--overheard-a) * sin(var(--overheard-ph)) * 1px); rotate: calc(var(--overheard-a) * cos(var(--overheard-ph)) * 0.16deg); }
+@keyframes overheard-wave { 0% { --overheard-p: 0; } 100% { --overheard-p: 1; } }
+[data-8b-live] #overheard .oh__row { padding: 0; overflow: clip; }
+[data-8b-live] #overheard .oh__track { display: flex; width: max-content; gap: 16px; animation: overheard-roll 70s linear infinite; }
+[data-8b-live] #overheard .oh__quote { flex: none; width: 330px; }
+[data-8b-live] #overheard .oh__row:focus-within .oh__track { animation-play-state: paused; }
+@media (hover: hover) and (pointer: fine) {
+  [data-8b-live] #overheard .oh__row:hover .oh__track { animation-play-state: paused; }
+}
+@keyframes overheard-roll { 0% { translate: 0 0; } 100% { translate: calc(-50% - 8px) 0; } }
+}

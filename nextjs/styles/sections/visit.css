@@ -1,0 +1,36 @@
+/* section:visit: from the HTML version's <style data-8b-part="section:visit"> block */
+@layer template.sections {
+#visit { max-width: 1280px; margin: 0 auto; padding: var(--space-2) var(--space-1); overflow-x: clip; }
+#visit .vi__title { margin-bottom: 56px; font-size: min(17vw, 150px); line-height: .9; text-align: center; }
+#visit .vi__title .m-text-2, #visit .vi__title .m-text-3 { font-size: min(17vw, 150px); }
+#visit .vi__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px 36px; }
+#visit .vi__photo { grid-row: span 2; }
+#visit .vi__photo img { width: 100%; height: 100%; min-height: 360px; border-radius: var(--radius-1); object-fit: cover; }
+#visit .vi__facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+#visit .vi__body { display: grid; align-content: start; gap: 12px; height: calc(100% + 6px); margin-top: -6px; padding: 22px 20px; font-size: 16px; }
+#visit .vi__body address { font-style: normal; }
+#visit .vi__body .m-link { justify-self: start; font-size: 18px; }
+#visit .vi__body a:not(.m-link) { text-decoration-thickness: 1px; text-underline-offset: 3px; }
+#visit .vi__hours { display: grid; gap: 4px; }
+#visit .vi__hours div { display: flex; justify-content: space-between; gap: 10px; }
+#visit .vi__hours dt { color: var(--color-8); }
+#visit .vi__form { padding: 0 28px 28px; }
+#visit .vi__form-tag { margin: -1px -29px 26px; }
+#visit .vi__fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+#visit .vi__field { display: grid; gap: 8px; color: var(--color-8); }
+#visit .vi__field--wide { grid-column: 1 / -1; }
+#visit .vi__field .m-field { color: var(--color-2); }
+#visit .vi__send { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 22px; }
+#visit .vi__status { flex: 1; min-width: 14em; font-size: 15px; }
+@media (max-width: 1000px) {
+  #visit .vi__grid { grid-template-columns: minmax(0, 1fr); }
+  #visit .vi__photo { grid-row: auto; }
+  #visit .vi__photo img { min-height: 0; aspect-ratio: 16 / 10; }
+}
+@media (max-width: 640px) {
+  #visit .vi__facts { grid-template-columns: minmax(0, 1fr); }
+  #visit .vi__fields { grid-template-columns: minmax(0, 1fr); }
+  #visit .vi__form { padding: 0 18px 22px; }
+  #visit .vi__form-tag { margin-inline: -19px; }
+}
+}

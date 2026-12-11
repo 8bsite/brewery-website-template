@@ -1,0 +1,31 @@
+/* scene:pour-steps: from the HTML version's <style data-8b-part="scene:pour-steps"> block */
+@layer template.scenes {
+[data-8b-live] { --ease-power1-out: linear(0, 0.0494, 0.0975, 0.1444, 0.19, 0.2344, 0.2775, 0.3194, 0.36, 0.3994, 0.4375, 0.4744, 0.51, 0.5444, 0.5775, 0.6094, 0.64, 0.6694, 0.6975, 0.7244, 0.75, 0.7744, 0.7975, 0.8194, 0.84, 0.8594, 0.8775, 0.8944, 0.91, 0.9244, 0.9375, 0.9494, 0.96, 0.9694, 0.9775, 0.9844, 0.99, 0.9944, 0.9975, 0.9994, 1); --ease-power2-inout: linear(0, 0.0001, 0.0005, 0.0017, 0.004, 0.0078, 0.0135, 0.0214, 0.032, 0.0456, 0.0625, 0.0832, 0.108, 0.1373, 0.1715, 0.2109, 0.256, 0.3071, 0.3645, 0.4287, 0.5, 0.5713, 0.6355, 0.6929, 0.744, 0.7891, 0.8285, 0.8627, 0.892, 0.9168, 0.9375, 0.9544, 0.968, 0.9786, 0.9865, 0.9922, 0.996, 0.9983, 0.9995, 0.9999, 1); }
+[data-8b-live] #on-tap .m-text-3 { view-timeline: --on-tap-t1 block; view-timeline-inset: 0; animation-name: on-tap-span-m-text-3-translate; animation-timeline: --on-tap-t1; animation-range: cover 0% cover calc(100% - 40vh); animation-timing-function: linear; animation-fill-mode: both; transform: none; }
+[data-8b-live] #on-tap .tap__stairs > li > .tap__fill { animation-name: on-tap-div-tap-fill-clippath; animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); animation-fill-mode: both; }
+[data-8b-live] #on-tap .tap__stairs > li > .m-text-4, [data-8b-live] #on-tap .tap__stairs > li > .tap__style, [data-8b-live] #on-tap .tap__stairs > li > .tap__photo, [data-8b-live] #on-tap .tap__stairs > li > .m-text, [data-8b-live] #on-tap .tap__stairs > li > .tap__price { animation-name: on-tap-h3-m-text-4-opacity; animation-timing-function: var(--ease-power1-out); animation-fill-mode: both; }
+@keyframes on-tap-span-m-text-3-translate { 0% { translate: 14% 0px; } 100% { translate: 0px 0px; } }
+@keyframes on-tap-li-tap-card-translate { 0% { translate: 0px 0px; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); } 100% { translate: 0px 0px; } }
+@keyframes on-tap-div-tap-fill-clippath { 0% { clip-path: inset(100% 0% 0%); } 100% { clip-path: inset(0%); } }
+@keyframes on-tap-li-tap-card-translate-2 { 0% { translate: 0px -48px; } 100% { translate: 0px 0px; } }
+@keyframes on-tap-h3-m-text-4-opacity { 0% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes on-tap-li-tap-card-translate-3 { 0% { translate: 0px -96px; } 100% { translate: 0px 0px; } }
+@keyframes on-tap-li-tap-card-translate-4 { 0% { translate: 0px -144px; } 100% { translate: 0px 0px; } }
+@keyframes on-tap-li-tap-card-translate-5 { 0% { translate: 0px -192px; } 100% { translate: 0px 0px; } }
+@media (min-width: 900px) {
+  [data-8b-live] #on-tap .tap__stairs { view-timeline: --on-tap-t2 block; view-timeline-inset: 0; }
+  [data-8b-live] #on-tap .tap__stairs > li { animation-timeline: --on-tap-t2; animation-range: cover calc(18vh - 15.7377vh * var(--i) + 16.3934% * var(--i)) cover calc(32.7869% + 16.3934% * var(--i) - 13.4754vh - 15.7377vh * var(--i)); animation-fill-mode: both; transform: none; }
+  [data-8b-live] #on-tap .tap__card--1 { animation-name: on-tap-li-tap-card-translate; animation-timing-function: linear; }
+  [data-8b-live] #on-tap .tap__stairs > li > .tap__fill { animation-timeline: --on-tap-t2; animation-range: cover calc(4.918% + 16.3935% * var(--i) + 13.2787vh - 15.7377vh * var(--i)) cover calc(34.4262% + 16.3935% * var(--i) - 15.0492vh - 15.7377vh * var(--i)); }
+  [data-8b-live] #on-tap .tap__card--2 { animation-name: on-tap-li-tap-card-translate-2; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+  [data-8b-live] #on-tap .tap__stairs > li > .m-text-4, [data-8b-live] #on-tap .tap__stairs > li > .tap__style, [data-8b-live] #on-tap .tap__stairs > li > .tap__photo, [data-8b-live] #on-tap .tap__stairs > li > .m-text, [data-8b-live] #on-tap .tap__stairs > li > .tap__price { animation-timeline: --on-tap-t2; animation-range: cover calc(18.0328% + 16.3934% * var(--i) + 0.6885vh - 15.7377vh * var(--i)) cover calc(29.5082% + 16.3934% * var(--i) - 10.3279vh - 15.7377vh * var(--i)); }
+  [data-8b-live] #on-tap .tap__card--3 { animation-name: on-tap-li-tap-card-translate-3; animation-timing-function: var(--ease-power2-inout); }
+  [data-8b-live] #on-tap .tap__card--4 { animation-name: on-tap-li-tap-card-translate-4; animation-timing-function: var(--ease-power2-inout); }
+  [data-8b-live] #on-tap .tap__card--5 { animation-name: on-tap-li-tap-card-translate-5; animation-timing-function: var(--ease-power2-inout); }
+}
+@media (max-width: 899px) {
+  [data-8b-live] #on-tap .tap__stairs > li { view-timeline: --on-tap-item block; view-timeline-inset: 0; }
+  [data-8b-live] #on-tap .tap__stairs > li > .tap__fill { animation-timeline: --on-tap-item; animation-range: cover 8vh cover 50vh; }
+  [data-8b-live] #on-tap .tap__stairs > li > .m-text-4, [data-8b-live] #on-tap .tap__stairs > li > .tap__style, [data-8b-live] #on-tap .tap__stairs > li > .tap__photo, [data-8b-live] #on-tap .tap__stairs > li > .m-text, [data-8b-live] #on-tap .tap__stairs > li > .tap__price { animation-timeline: --on-tap-item; animation-range: cover 29vh cover 45.8vh; }
+}
+}

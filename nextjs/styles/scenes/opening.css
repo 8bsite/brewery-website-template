@@ -1,0 +1,36 @@
+/* scene:opening: from the HTML version's <style data-8b-part="scene:opening"> block */
+@layer template.scenes {
+@media (prefers-reduced-motion: no-preference) {
+  [data-8b-live] #opening .op__screen--2 { background: transparent; }
+}
+}
+@layer template.scenes {
+[data-8b-live] { --ease-cb0991: linear(0, 0.1207, 0.2329, 0.3369, 0.433, 0.5215, 0.6026, 0.6767, 0.744, 0.8048, 0.8594, 0.908, 0.951, 0.9886, 1.0211, 1.0488, 1.072, 1.0909, 1.1059, 1.1171, 1.125, 1.1297, 1.1316, 1.131, 1.128, 1.123, 1.1164, 1.1083, 1.099, 1.0889, 1.0781, 1.0671, 1.056, 1.0452, 1.0349, 1.0254, 1.017, 1.01, 1.0046, 1.0012, 1); }
+[data-8b-live] #opening { view-timeline: --opening-t1 block; view-timeline-inset: 0; }
+[data-8b-live] #opening .op__disc, [data-8b-live] #opening .op__orbit, [data-8b-live] #opening .op__pint, [data-8b-live] #opening .op__base, [data-8b-live] #opening-title, [data-8b-live] #opening .op__manifesto > span:nth-of-type(-n+2) { animation-timeline: --opening-t1; animation-fill-mode: both; }
+[data-8b-live] #opening .op__disc { animation-name: opening-div-op-disc-scale; animation-range: cover 100vh cover calc(100% - 100vh); animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); transform: none; }
+[data-8b-live] #opening .op__orbit { animation-name: opening-div-op-orbit-scale, opening-div-op-orbit-rotate; animation-range: cover 100vh cover 50%; animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333); transform: none; }
+[data-8b-live] #opening .op__pint { animation-range: cover 100vh cover calc(70% - 40vh); animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333); transform: none; }
+[data-8b-live] #opening .op__base, [data-8b-live] #opening-title { animation-name: opening-div-op-base-color; animation-timing-function: linear; }
+[data-8b-live] #opening .op__base { animation-range: cover calc(2% + 96vh) cover calc(12% + 76vh); }
+[data-8b-live] #opening-title { animation-range: cover calc(5% + 90vh) cover calc(21% + 58vh); }
+[data-8b-live] #opening .op__manifesto > span:nth-of-type(1) { animation-name: opening-span-op-chip-scale, opening-span-op-chip-rotate; animation-range: cover calc(42% + 16vh) cover calc(60% - 20vh); animation-timing-function: var(--ease-cb0991); transform: none; }
+[data-8b-live] #opening .op__manifesto > span:nth-of-type(2) { animation-name: opening-span-op-chip-scale, opening-span-op-chip-rotate-2; animation-range: cover calc(52% - 4vh) cover calc(70% - 40vh); animation-timing-function: var(--ease-cb0991); transform: none; }
+@keyframes opening-div-op-disc-scale { 0% { scale: 1; } 100% { scale: var(--opening-cover, 5.3796); } }
+@keyframes opening-div-op-orbit-scale { 0% { scale: 1; } 100% { scale: 1.7; } }
+@keyframes opening-div-op-orbit-rotate { 0% { rotate: 0deg; } 100% { rotate: -30deg; } }
+@keyframes opening-figure-op-pint-translate-d { 0% { translate: 0px 0px; } 100% { translate: 0px -88.564%; } }
+@keyframes opening-figure-op-pint-translate-m { 0% { translate: 0px 0px; } 100% { translate: 0px -35vh; } }
+@keyframes opening-figure-op-pint-rotate { 0% { rotate: 0deg; } 100% { rotate: -12deg; } }
+@keyframes opening-figure-op-pint-scale { 0% { scale: 1; } 100% { scale: 0.82; } }
+@keyframes opening-div-op-base-color { 0% { color: var(--color-2); } 100% { color: var(--color-1); } }
+@keyframes opening-span-op-chip-scale { 0% { scale: 0; } 0.002% { scale: 0.0028; } 100% { scale: 1; } }
+@keyframes opening-span-op-chip-rotate { 0% { rotate: -20deg; } 100% { rotate: 0deg; } }
+@keyframes opening-span-op-chip-rotate-2 { 0% { rotate: 20deg; } 100% { rotate: 0deg; } }
+@media (min-width: 761px) {
+  [data-8b-live] #opening .op__pint { animation-name: opening-figure-op-pint-translate-d, opening-figure-op-pint-rotate, opening-figure-op-pint-scale; }
+}
+@media (max-width: 760px) {
+  [data-8b-live] #opening .op__pint { animation-name: opening-figure-op-pint-translate-m, opening-figure-op-pint-rotate, opening-figure-op-pint-scale; }
+}
+}

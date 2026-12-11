@@ -1,0 +1,11 @@
+/* section:overheard: from the HTML version's <style data-8b-part="section:overheard"> block */
+@layer template.sections {
+#overheard { padding: var(--space-2) 0; overflow: clip; }
+#overheard .oh__title { display: block; padding: 0 var(--space-1); font-size: min(30vw, calc((100vw - 2 * var(--space-1)) / (var(--len) * .405))); line-height: .9; text-align: center; }
+#overheard .oh__lede { max-width: 26em; margin: 36px auto 56px; padding: 0 var(--space-1); font-size: clamp(20px, 2vw, 28px); text-align: center; }
+#overheard .oh__row { padding: 0 var(--space-1); }
+#overheard .oh__track { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+#overheard .oh__quote { display: flex; flex-direction: column; }
+#overheard .oh__body { flex: 1; margin: -6px 0 0; padding: 30px 26px; }
+#overheard .oh__body .m-text { font-size: 19px; line-height: 1.4; }
+}
