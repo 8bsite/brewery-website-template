@@ -14,7 +14,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews
 
 ## Keep
 - Every `id`, `data-8b-section`, `data-8b-motion` and `data-8b-part` (`section:<id>` styles, `scene:<id>` animation).
-- The parts `tokens`, `base`, `system`, `layers`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference)` and `@supports (animation-timeline: view())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
+- The parts `tokens`, `base`, `system`, `layers`, `motion` and the `8b` style and script (motion runs only inside `@media (prefers-reduced-motion: no-preference) and (scripting: enabled)` and `@supports (animation-timeline: view()) and (order: sibling-index())`, and the script checks the same), and every other `data-8b-*` attribute (`data-8b-items` groups, `data-8b-off`, `data-8b-enter`): the CSS and the kit read them. Items ordered by `--i` follow their group; counts the CSS fixes are listed under Known limits (`data-8b-fixed` marks such a group).
 - `style="--len:N"` = characters in that display line, spaces included: `pouring` is 7, `Overheard` is 9, `Loud Kettle` is 11.
 - The outlined display words (the first headline line, POURING, OVERHEARD, the footer wordmark) fill their letters with the page's dark ground to hide overlapping contours: keep them on the dark ground, or change the fill colour together with the background.
 - Each beer's colour comes from a CSS variable (--color-4 … --color-7 and --color-3), and each flight swatch takes a colour variable too, not always the same one as the beer's card: after a recolour, check that each card and its swatch still match.
@@ -52,10 +52,10 @@ All demo text, never to be invented:
 
 ## Known limits
 - The booking form, the flight picker and the newsletter form only show a message on the page; nothing is sent until you connect them.
-- Without scroll-driven animation support (Firefox today), without JavaScript or with reduced motion, the scroll motion is off and the page shows its finished layout: the brew-day steps are a plain row (a column on phones) with no wheel, the tap list a static staircase on desktop and the quotes a grid. The first screen's load-in and the orbiting photos are plain CSS, so they still play in Firefox and stop only with reduced motion.
+- Without scroll-driven animation support (older browsers), without JavaScript or with reduced motion, the scroll motion is off and the page shows its finished layout: the brew-day steps are a plain row (a column on phones) with no wheel, the tap list a static staircase on desktop and the quotes a grid. The first screen's load-in and the orbiting photos are plain CSS, so they still play in older browsers and stop only with reduced motion.
 - The counts are fixed by CSS: the four cards of the no-shortcuts column, the five beer cards, the five brew-day steps and the five events each have their own rules (nth-of-type selectors and per-card classes in the section and scene styles). To add or remove one, add or remove its rules too; the stair offsets, the wheel angles and the dealt event rows otherwise break.
 - There is no age check or responsible-drinking notice; add one if your local rules require it.
 - The copy mixes "nothing is bottled" (brew-day) with cans, crowlers and growlers (events, faq): align it with how you really sell.
 
 ## Check
-375 and 1440 px, reduced motion on, a browser without scroll-driven animations (Firefox: the finished static layout), console clean; `data-8b-placeholder` and Loud Kettle left only in class names.
+375 and 1440 px, reduced motion on, a browser older than Chrome 138, Safari 26.2 or Firefox 159 (the finished static layout), console clean; `data-8b-placeholder` and Loud Kettle left only in class names.
