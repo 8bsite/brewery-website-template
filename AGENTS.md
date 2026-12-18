@@ -20,7 +20,7 @@ Upload `index.html`, LICENSE and CREDITS.md; not this file, README.md, `previews
 - Each beer's colour comes from a CSS variable (--color-4 … --color-7 and --color-3), and each flight swatch takes a colour variable too, not always the same one as the beer's card: after a recolour, check that each card and its swatch still match.
 - Colours and fonts are variables in `:root` (`data-8b-part="tokens"`): `--color-1` #120c07 (near-black brown background), `--color-2` #f5e4c7 (cream text, tags, buttons, date stubs), `--color-3` #2a221a (dark brown flight panel and stout card), `--color-4` #e3a43c (amber hero disc, IPA card, button hover), `--color-5` #f15a26 (orange pale ale card), `--color-6` #c21d24 (red ale card), `--color-7` #f19656 (peach sour card), `--color-8` #b4a387 (muted tan secondary text); body text needs 4.5:1 contrast.
 - With reduced motion the page must read in full.
-- Keep the header comment and `<meta name="generator">`. Keep the "Design: 8B" footer link unless the site owner asks to remove it.
+- Keep the header comment (its copyright notice is the one condition of the MIT license) and `<meta name="generator">`. Keep the "Design: 8B" footer link unless the site owner asks to remove it.
 
 ## Replace
 - `data-8b-placeholder` (og-image, favicon, map, phone, email, form, social): real value in, attribute out; no value, remove the row (no image: drop `og:image`, set `twitter:card` to `summary`).
